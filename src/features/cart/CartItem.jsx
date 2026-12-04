@@ -1,118 +1,109 @@
 
-import { useDispatch } from "react-redux";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faPlus,
   faMinus,
+  faPlus,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 
+import { useDispatch } from "react-redux";
 import {
   quantityChanged,
   itemRemoved,
 } from "./cartSlice";
 
+function formatPrice(price) {
+  return new Intl.NumberFormat("en-RW", {
+    style: "currency",
+    currency: "RWF",
+    maximumFractionDigits: 0,
+  }).format(price);
+}
+
 function CartItem({ item }) {
   const dispatch = useDispatch();
 
-  const formatPrice = (price) =>
-    `${price.toLocaleString("en-RW")} RWF`;
+  const handleQuantityChange = (newQuantity) => {
+    if (newQuantity < 1) return;
 
-  const increaseQuantity = () => {
-    if (item.qty < item.stock) {
-      dispatch(
-        quantityChanged({
-          id: item.id,
-          qty: item.qty + 1,
-        })
-      );
-    }
-  };
-
-  const decreaseQuantity = () => {
     dispatch(
       quantityChanged({
         id: item.id,
-        qty: item.qty - 1,
+        qty: Math.min(newQuantity, item.stock),
       })
     );
   };
 
-  const removeItem = () => {
-    dispatch(itemRemoved(item.id));
-  };
-
   return (
-    <div className="flex gap-4 border-b border-[#D6B98C]/60 py-5">
-
+    <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 rounded-xl border border-[#E9DFCE] bg-[#FFFCF8] p-3 shadow-sm sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-4 sm:p-4">
       {/* Product Image */}
-      <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-[#E9DFCE] p-2">
+      <div className="flex h-24 w-20 items-center justify-center overflow-hidden rounded-lg bg-[#E9DFCE] sm:h-28 sm:w-24">
         <img
           src={item.thumbnail}
           alt={item.title}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-contain p-2"
         />
       </div>
 
-      {/* Product Information */}
-      <div className="min-w-0 flex-1">
-
+      {/* Product Details */}
+      <div className="flex min-w-0 flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 font-bold text-[#064E3B]">
-            {item.title}
-          </h3>
+          <div className="min-w-0">
+            <h4 className="line-clamp-2 text-sm font-bold text-[#064E3B] sm:text-base">
+              {item.title}
+            </h4>
+
+            <p className="mt-1 text-sm font-semibold text-[#493326]">
+              {formatPrice(item.price)}
+            </p>
+          </div>
 
           <button
-            onClick={removeItem}
-            aria-label={`Remove ${item.title}`}
-            className="shrink-0 rounded-lg p-2 text-red-600 transition hover:bg-red-100"
+            onClick={() => dispatch(itemRemoved(item.id))}
+            aria-label={`Remove ${item.title} from cart`}
+            className="shrink-0 rounded-lg p-2 text-red-600 transition hover:bg-red-50"
           >
             <FontAwesomeIcon icon={faTrash} />
           </button>
         </div>
 
-        <p className="mt-1 text-sm text-[#806F59]">
-          {formatPrice(item.price)} each
-        </p>
-
-        {/* Quantity Controls */}
-        <div className="mt-3 flex items-center justify-between gap-2">
-
-          <div className="flex items-center gap-3 rounded-lg border border-[#D6B98C] bg-[#F2EBDD] p-1">
-
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          {/* Quantity Controls */}
+          <div className="flex items-center gap-3 rounded-lg border border-[#D6B98C] px-2 py-1">
             <button
-              onClick={decreaseQuantity}
+              onClick={() => handleQuantityChange(item.qty - 1)}
+              disabled={item.qty <= 1}
               aria-label="Decrease quantity"
-              className="flex h-7 w-7 items-center justify-center rounded-md text-[#064E3B] transition hover:bg-[#D6B98C]"
+              className="p-1 text-[#064E3B] transition hover:text-[#B58A45] disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <FontAwesomeIcon icon={faMinus} size="xs" />
+              <FontAwesomeIcon icon={faMinus} />
             </button>
 
-            <span className="min-w-5 text-center font-bold text-[#064E3B]">
+            <span className="min-w-5 text-center text-sm font-bold text-[#064E3B]">
               {item.qty}
             </span>
 
             <button
-              onClick={increaseQuantity}
+              onClick={() => handleQuantityChange(item.qty + 1)}
               disabled={item.qty >= item.stock}
               aria-label="Increase quantity"
-              className="flex h-7 w-7 items-center justify-center rounded-md text-[#064E3B] transition hover:bg-[#D6B98C] disabled:cursor-not-allowed disabled:opacity-30"
+              className="p-1 text-[#064E3B] transition hover:text-[#B58A45] disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <FontAwesomeIcon icon={faPlus} size="xs" />
+              <FontAwesomeIcon icon={faPlus} />
             </button>
-
           </div>
 
-          <p className="text-sm font-extrabold text-[#064E3B]">
-            {formatPrice(item.price * item.qty)}
-          </p>
-
+          <div className="text-right">
+            <p className="text-xs text-[#806F59]">Item total</p>
+            <p className="text-sm font-bold text-[#064E3B]">
+              {formatPrice(item.price * item.qty)}
+            </p>
+          </div>
         </div>
 
         <p className="mt-2 text-xs text-[#806F59]">
-          {item.stock - item.qty} available
+          {item.stock} available in stock
         </p>
-
       </div>
     </div>
   );
