@@ -8,9 +8,25 @@ export const api = axios.create({
   },
 });
 
-// Fetch grocery products
+// Fetch all products
 export const fetchProducts = async () => {
-  const response = await api.get("/products/category/groceries");
+  const response = await api.get("/products?limit=0");
+
+  return response.data.products;
+};
+
+// Fetch all product categories
+export const fetchCategories = async () => {
+  const response = await api.get("/products/categories");
+
+  return response.data;
+};
+
+// Fetch products belonging to one category
+export const fetchProductsByCategory = async (category) => {
+  const response = await api.get(
+    `/products/category/${encodeURIComponent(category)}`
+  );
 
   return response.data.products;
 };
