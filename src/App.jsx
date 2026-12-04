@@ -116,8 +116,12 @@ function IsokoDashboard() {
 
             <button
               onClick={() => dispatch(themeToggled())}
-              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={
+                isDark ? "Switch to light theme" : "Switch to dark theme"
+              }
+              title={
+                isDark ? "Switch to light theme" : "Switch to dark theme"
+              }
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-lg shadow-sm transition ${
                 isDark
                   ? "border-[#D6B98C]/40 bg-[#26372F] text-[#D6B98C] hover:bg-[#34483D]"
@@ -145,7 +149,11 @@ function IsokoDashboard() {
                 onChange={(event) => setSearchValue(event.target.value)}
                 placeholder="Search products..."
                 aria-label="Search products"
-                className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-[#806F59]"
+                className={`w-full min-w-0 bg-transparent text-sm outline-none ${
+                  isDark
+                    ? "text-[#F5F0E6] placeholder:text-[#AAB9AE]"
+                    : "text-[#493326] placeholder:text-[#806F59]"
+                }`}
               />
             </div>
           </div>
@@ -241,7 +249,13 @@ function IsokoDashboard() {
                       <h3 className="font-bold text-[#D6B98C]">
                         Browse Products
                       </h3>
-                      <p className={isDark ? "mt-2 text-sm leading-6 text-[#D4DCD6]" : "mt-2 text-sm leading-6 text-[#493326]"}>
+                      <p
+                        className={
+                          isDark
+                            ? "mt-2 text-sm leading-6 text-[#D4DCD6]"
+                            : "mt-2 text-sm leading-6 text-[#493326]"
+                        }
+                      >
                         View the available products in our marketplace.
                       </p>
                     </div>
@@ -256,7 +270,13 @@ function IsokoDashboard() {
                       <h3 className="font-bold text-[#D6B98C]">
                         Shop by Category
                       </h3>
-                      <p className={isDark ? "mt-2 text-sm leading-6 text-[#D4DCD6]" : "mt-2 text-sm leading-6 text-[#493326]"}>
+                      <p
+                        className={
+                          isDark
+                            ? "mt-2 text-sm leading-6 text-[#D4DCD6]"
+                            : "mt-2 text-sm leading-6 text-[#493326]"
+                        }
+                      >
                         Choose a category to discover related products.
                       </p>
                     </div>
@@ -271,7 +291,13 @@ function IsokoDashboard() {
                       <h3 className="font-bold text-[#D6B98C]">
                         Manage Your Cart
                       </h3>
-                      <p className={isDark ? "mt-2 text-sm leading-6 text-[#D4DCD6]" : "mt-2 text-sm leading-6 text-[#493326]"}>
+                      <p
+                        className={
+                          isDark
+                            ? "mt-2 text-sm leading-6 text-[#D4DCD6]"
+                            : "mt-2 text-sm leading-6 text-[#493326]"
+                        }
+                      >
                         Add, remove, or update items before checkout.
                       </p>
                     </div>
@@ -294,7 +320,13 @@ function IsokoDashboard() {
                           : "All Products"}
                       </h2>
 
-                      <p className={isDark ? "mt-1 text-sm text-[#C1CDC4]" : "mt-1 text-sm text-[#806F59]"}>
+                      <p
+                        className={
+                          isDark
+                            ? "mt-1 text-sm text-[#C1CDC4]"
+                            : "mt-1 text-sm text-[#806F59]"
+                        }
+                      >
                         Discover products available in our marketplace.
                       </p>
                     </div>
@@ -363,7 +395,13 @@ function IsokoDashboard() {
                 : "border-[#E9DFCE] bg-[#FFFCF8] text-[#493326]"
             }`}
           >
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F0E9DC] text-2xl text-[#064E3B]">
+            <div
+              className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full text-2xl ${
+                isDark
+                  ? "bg-[#34483D] text-[#D6B98C]"
+                  : "bg-[#F0E9DC] text-[#064E3B]"
+              }`}
+            >
               <FontAwesomeIcon icon={faCircleInfo} />
             </div>
 
@@ -375,7 +413,13 @@ function IsokoDashboard() {
                 Complete Your Purchase First
               </h2>
 
-              <p className={isDark ? "mt-3 text-sm leading-6 text-[#D4DCD6] sm:text-base" : "mt-3 text-sm leading-6 text-[#806F59] sm:text-base"}>
+              <p
+                className={
+                  isDark
+                    ? "mt-3 text-sm leading-6 text-[#D4DCD6] sm:text-base"
+                    : "mt-3 text-sm leading-6 text-[#806F59] sm:text-base"
+                }
+              >
                 You don't have any orders yet. Orders become available after
                 a purchase transaction has been completed and confirmed.
                 Please add your preferred products to your cart and proceed
