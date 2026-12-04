@@ -16,55 +16,64 @@ function Header({ searchValue, onSearchChange }) {
   const cartCount = useSelector(selectCartCount);
 
   return (
-    <header className="bg-[#064E3B] text-[#E9DFCE] shadow-lg">
-      <div className="flex items-center justify-between gap-3 px-3 py-3 md:px-5">
+    <header className="sticky top-0 z-30 w-full border-b border-white/10 bg-[#064E3B] text-[#FFFCF8] shadow-md">
+      <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:px-7">
         {/* Logo */}
-        <div className="flex items-center gap-2">
-          <FontAwesomeIcon
-            icon={faStore}
-            className="text-2xl text-[#D6B98C]"
-          />
-          <span className="text-xl font-bold tracking-wider">
-            ISOKO
-          </span>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D6B98C] text-[#064E3B] sm:h-11 sm:w-11">
+            <FontAwesomeIcon
+              icon={faStore}
+              className="text-lg sm:text-xl"
+            />
+          </div>
+
+          <div>
+            <span className="text-lg font-extrabold tracking-wider sm:text-2xl">
+              ISOKO
+            </span>
+            <p className="hidden text-[10px] tracking-wide text-[#D6B98C] sm:block">
+              RWANDA'S ONLINE MARKET
+            </p>
+          </div>
         </div>
 
-        {/* Search */}
-        <div className="hidden max-w-xl flex-1 md:block">
-          <div className="flex items-center gap-3 rounded-xl bg-[#E9DFCE] px-4 py-3 text-[#064E3B]">
-            <FontAwesomeIcon icon={faMagnifyingGlass} />
+        {/* Desktop Search */}
+        <div className="hidden max-w-2xl flex-1 px-4 md:block">
+          <div className="flex items-center gap-3 rounded-xl border border-[#D6B98C]/30 bg-[#F5F0E6] px-4 py-3 text-[#493326] transition focus-within:border-[#D6B98C] focus-within:ring-2 focus-within:ring-[#D6B98C]/30">
+            <FontAwesomeIcon
+              icon={faMagnifyingGlass}
+              className="text-[#806F59]"
+            />
 
             <input
               type="text"
               value={searchValue}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search products..."
-              className="w-full bg-transparent text-sm outline-none placeholder:text-[#806F59]"
+              aria-label="Search products"
+              className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-[#806F59]"
             />
           </div>
         </div>
 
-        {/* Header Actions */}
-        <div className="flex items-center gap-3">
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <button
             aria-label="Notifications"
-            className="relative rounded-lg p-2 transition hover:bg-[#176B45]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-lg transition hover:bg-white/10 sm:h-11 sm:w-11 sm:text-xl"
           >
-            <FontAwesomeIcon icon={faBell} className="text-xl" />
+            <FontAwesomeIcon icon={faBell} />
           </button>
 
           <button
             onClick={() => dispatch(cartOpened())}
             aria-label={`Open cart, ${cartCount} items`}
-            className="relative rounded-lg p-2 transition hover:bg-[#176B45]"
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl text-lg transition hover:bg-white/10 sm:h-11 sm:w-11 sm:text-xl"
           >
-            <FontAwesomeIcon
-              icon={faCartShopping}
-              className="text-xl"
-            />
+            <FontAwesomeIcon icon={faCartShopping} />
 
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B58A45] px-1 text-xs font-bold text-[#064E3B]">
+              <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[#064E3B] bg-[#D6B98C] px-1 text-[10px] font-extrabold text-[#064E3B]">
                 {cartCount}
               </span>
             )}
