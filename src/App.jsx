@@ -1,122 +1,200 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBasketShopping,
+  faTruckFast,
+  faTags,
+  faArrowRight,
+} from "@fortawesome/free-solid-svg-icons";
+
+import Providers from "./app/Providers";
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
+import ProductGrid from "./features/products/ProductGrid";
+
+function IsokoDashboard() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-[#E9DFCE]">
+
+      {/* Header */}
+      <Header
+        onMenuClick={() => setSidebarOpen(true)}
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
+      />
+
+      {/* Sidebar */}
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
+
+      <main className="mx-auto max-w-[1600px] px-4 py-8 md:px-8">
+
+        {/* Welcome Section */}
+        <section className="relative overflow-hidden rounded-3xl bg-[#064E3B] p-7 text-[#E9DFCE] shadow-lg md:p-12">
+
+          <div className="relative z-10 max-w-2xl">
+
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D6B98C]">
+              Welcome to Isoko
+            </p>
+
+            <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
+              Your Favourite Marketplace, All in One Place.
+            </h1>
+
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#E9DFCE]/80 md:text-base">
+              Discover quality products, explore everyday essentials
+              and enjoy convenient shopping from the comfort of your home.
+            </p>
+
+            <button
+              onClick={() =>
+                document.getElementById("products")?.scrollIntoView({
+                  behavior: "smooth",
+                })
+              }
+              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-[#D6B98C] px-6 py-3 font-bold text-[#064E3B] transition hover:bg-[#B58A45]"
+            >
+              Explore Products
+              <FontAwesomeIcon icon={faArrowRight} />
+            </button>
+
+          </div>
+
+          <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full border-[35px] border-[#D6B98C]/10" />
+
+          <div className="pointer-events-none absolute -bottom-32 right-20 h-80 w-80 rounded-full bg-[#176B45]/50" />
+
+        </section>
+
+        {/* Marketplace Overview */}
+        <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+          <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm">
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
+              <FontAwesomeIcon icon={faBasketShopping} />
+            </div>
+
+            <div>
+              <h3 className="font-bold text-[#064E3B]">
+                Quality Products
+              </h3>
+              <p className="mt-1 text-sm text-[#806F59]">
+                Explore everyday essentials
+              </p>
+            </div>
+
+          </div>
+
+          <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm">
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
+              <FontAwesomeIcon icon={faTruckFast} />
+            </div>
+
+            <div>
+              <h3 className="font-bold text-[#064E3B]">
+                Convenient Shopping
+              </h3>
+              <p className="mt-1 text-sm text-[#806F59]">
+                Shop from anywhere
+              </p>
+            </div>
+
+          </div>
+
+          <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm sm:col-span-2 lg:col-span-1">
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
+              <FontAwesomeIcon icon={faTags} />
+            </div>
+
+            <div>
+              <h3 className="font-bold text-[#064E3B]">
+                Great Deals
+              </h3>
+              <p className="mt-1 text-sm text-[#806F59]">
+                Discover affordable products
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* Products Section */}
+        <section id="products" className="mt-12">
+
+          <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-[#B58A45]">
+                Explore our market
+              </p>
+
+              <h2 className="mt-2 text-2xl font-extrabold text-[#064E3B] md:text-3xl">
+                Discover Products
+              </h2>
+
+              <p className="mt-2 text-sm text-[#806F59]">
+                Find the products you need for everyday living.
+              </p>
+            </div>
+
+            <span className="text-sm font-semibold text-[#064E3B]">
+              Fresh finds, great choices!
+            </span>
+
+          </div>
+
+          {/* Mobile Search */}
+          <div className="mb-6 md:hidden">
+            <input
+              type="text"
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              placeholder="Search products..."
+              className="w-full rounded-xl border border-[#D6B98C] bg-[#F2EBDD] px-4 py-3 text-[#064E3B] outline-none focus:border-[#064E3B]"
+            />
+          </div>
+
+          <ProductGrid />
+
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-16 border-t border-[#D6B98C] py-8 text-center">
+          <h3 className="text-xl font-extrabold tracking-widest text-[#064E3B]">
+            ISOKO
+          </h3>
+
+          <p className="mt-2 text-sm text-[#806F59]">
+            Your marketplace. Your choice.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+          <p className="mt-4 text-xs text-[#806F59]">
+            © 2026 Isoko Marketplace. All rights reserved.
+          </p>
+        </footer>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </main>
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <Providers>
+      <IsokoDashboard />
+    </Providers>
+  );
+}
+
+export default App;
