@@ -22,25 +22,13 @@ function Sidebar({
   activePage = "home",
   onNavigate,
 }) {
-  const handleNavigation = (page) => {
-    onNavigate(page);
-    onClose();
-  };
-
   return (
-    <>
-      {isOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/40"
-        />
-      )}
-
-      <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-[#064E3B] text-[#E9DFCE] shadow-2xl transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
+    <aside
+      className={`shrink-0 overflow-hidden bg-[#064E3B] text-[#E9DFCE] shadow-lg transition-all duration-300 ${
+        isOpen ? "w-64" : "w-0"
+      }`}
+    >
+      <div className="flex h-screen w-64 flex-col">
         {/* Sidebar Header */}
         <div className="flex items-center justify-between border-b border-[#D6B98C]/20 p-6">
           <div>
@@ -67,7 +55,7 @@ function Sidebar({
           {navigationItems.map((item) => (
             <button
               key={item.page}
-              onClick={() => handleNavigation(item.page)}
+              onClick={() => onNavigate(item.page)}
               className={`flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition ${
                 activePage === item.page
                   ? "bg-[#D6B98C] font-bold text-[#064E3B]"
@@ -94,8 +82,8 @@ function Sidebar({
             Discover products from Rwanda.
           </p>
         </div>
-      </aside>
-    </>
+      </div>
+    </aside>
   );
 }
 
