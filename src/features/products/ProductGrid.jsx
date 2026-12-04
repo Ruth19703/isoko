@@ -14,7 +14,6 @@ function ProductSkeleton() {
   return (
     <div className="animate-pulse overflow-hidden rounded-2xl bg-[#E9DFCE] shadow-sm">
       <div className="h-52 bg-[#D6B98C]/50" />
-
       <div className="space-y-4 p-4">
         <div className="h-3 w-1/3 rounded bg-[#D6B98C]" />
         <div className="h-5 w-3/4 rounded bg-[#D6B98C]" />
@@ -27,7 +26,7 @@ function ProductSkeleton() {
   );
 }
 
-function ProductGrid({ searchTerm = "" }) {
+function ProductGrid({ searchTerm = "", limit }) {
   const {
     data: products,
     isLoading,
@@ -40,7 +39,7 @@ function ProductGrid({ searchTerm = "" }) {
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, index) => (
+        {Array.from({ length: limit || 8 }).map((_, index) => (
           <ProductSkeleton key={index} />
         ))}
       </div>
@@ -49,35 +48,38 @@ function ProductGrid({ searchTerm = "" }) {
 
   if (isError) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F2EBDD] px-6 py-16 text-center">
+      <div className="rounded-2xl bg-[#FFFCF8] p-8 text-center shadow-sm">
         <FontAwesomeIcon
           icon={faTriangleExclamation}
-          className="mb-4 text-4xl text-red-600"
+          className="mb-3 text-3xl text-[#B58A45]"
         />
 
-        <h3 className="text-xl font-bold text-[#064E3B]">
+        <h3 className="text-lg font-bold text-[#064E3B]">
           Unable to load products
         </h3>
 
-        <p className="mt-2 max-w-md text-sm text-[#665C4D]">
-          {error?.message || "Something went wrong while fetching products."}
+        <p className="mt-2 text-sm text-[#493326]">
+          {error?.message || "Something went wrong while loading products."}
         </p>
 
         <button
           onClick={() => refetch()}
           disabled={isFetching}
-          className="mt-5 flex items-center gap-2 rounded-xl bg-[#064E3B] px-5 py-3 font-semibold text-[#E9DFCE] hover:bg-[#176B45] disabled:opacity-60"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#064E3B] px-5 py-3 font-semibold text-white transition hover:bg-[#176B45] disabled:opacity-50"
         >
-          <FontAwesomeIcon icon={faRotateRight} />
-          {isFetching ? "Retrying..." : "Try Again"}
+          <FontAwesomeIcon
+            icon={faRotateRight}
+            className={isFetching ? "animate-spin" : ""}
+          />
+          Try Again
         </button>
       </div>
     );
   }
 
-  const filteredProducts = (products || []).filter((product) => {
-    const search = searchTerm.trim().toLowerCase();
+  const search = searchTerm.trim().toLowerCase();
 
+  const filteredProducts = (products || []).filter((product) => {
     return (
       product.title.toLowerCase().includes(search) ||
       product.description.toLowerCase().includes(search) ||
@@ -85,22 +87,24 @@ function ProductGrid({ searchTerm = "" }) {
     );
   });
 
-  if (filteredProducts.length === 0) {
+  const displayedProducts = limit
+    ? filteredProducts.slice(0, limit)
+    : filteredProducts;
+
+  if (displayedProducts.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F2EBDD] px-6 py-16 text-center">
+      <div className="rounded-2xl bg-[#FFFCF8] p-10 text-center shadow-sm">
         <FontAwesomeIcon
-          icon={searchTerm ? faMagnifyingGlass : faBoxOpen}
-          className="mb-4 text-5xl text-[#B58A45]"
+          icon={faMagnifyingGlass}
+          className="mb-3 text-3xl text-[#B58A45]"
         />
 
-        <h3 className="text-xl font-bold text-[#064E3B]">
-          {searchTerm ? "No matching products" : "No products found"}
+        <h3 className="text-lg font-bold text-[#064E3B]">
+          No products found
         </h3>
 
-        <p className="mt-2 text-sm text-[#806F59]">
-          {searchTerm
-            ? `We couldn't find products matching "${searchTerm}". Try another search.`
-            : "Please check back later."}
+        <p className="mt-2 text-sm text-[#493326]">
+          Try searching with another product name or category.
         </p>
       </div>
     );
@@ -108,7 +112,7 @@ function ProductGrid({ searchTerm = "" }) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {filteredProducts.map((product) => (
+      {displayedProducts.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>
