@@ -4,6 +4,7 @@ import {
   faRotateRight,
   faBoxOpen,
   faTriangleExclamation,
+  faMagnifyingGlass,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useProducts } from "./useProducts";
@@ -26,7 +27,7 @@ function ProductSkeleton() {
   );
 }
 
-function ProductGrid() {
+function ProductGrid({ searchTerm = "" }) {
   const {
     data: products,
     isLoading,
@@ -86,8 +87,38 @@ function ProductGrid() {
           No products found
         </h3>
 
-        <p className="mt-2 text-sm text-[#665C4D]">
+        <p className="mt-2 text-sm text-[#806F59]">
           Please check back later.
+        </p>
+      </div>
+    );
+  }
+
+  const filteredProducts = products.filter((product) => {
+    const search = searchTerm.trim().toLowerCase();
+
+    return (
+      product.title.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search)
+    );
+  });
+
+  if (filteredProducts.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#E9DFCE] px-6 py-16 text-center">
+        <FontAwesomeIcon
+          icon={faMagnifyingGlass}
+          className="mb-4 text-5xl text-[#B58A45]"
+        />
+
+        <h3 className="text-xl font-bold text-[#064E3B]">
+          No matching products
+        </h3>
+
+        <p className="mt-2 text-sm text-[#806F59]">
+          We couldn't find products matching "{searchTerm}".
+          Try another search.
         </p>
       </div>
     );
@@ -95,7 +126,7 @@ function ProductGrid() {
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {products.map((product) => (
+      {filteredProducts.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>
