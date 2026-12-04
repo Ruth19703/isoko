@@ -22,6 +22,9 @@ function CartDrawer() {
   const dispatch = useDispatch();
 
   const isOpen = useSelector((state) => state.ui.cartOpen);
+  const theme = useSelector((state) => state.ui.theme);
+  const isDark = theme === "dark";
+
   const cartItems = useSelector(selectCartItems);
   const cartCount = useSelector(selectCartCount);
 
@@ -45,6 +48,12 @@ function CartDrawer() {
     dispatch(cartClosed());
   };
 
+  const panelStyle = isDark
+    ? "border-[#53675B] bg-[#26372F] text-[#F5F0E6]"
+    : "border-[#E9DFCE] bg-[#FFFCF8] text-[#493326]";
+
+  const mutedText = isDark ? "text-[#C5D0C7]" : "text-[#806F59]";
+
   return (
     <section className="min-h-[65vh] w-full min-w-0 pb-10">
       {/* Cart Header */}
@@ -58,6 +67,7 @@ function CartDrawer() {
             <h1 className="text-xl font-extrabold sm:text-2xl">
               Shopping Cart
             </h1>
+
             <p className="mt-1 text-sm text-[#D6B98C]">
               {cartCount} {cartCount === 1 ? "item" : "items"} in your cart
             </p>
@@ -75,19 +85,25 @@ function CartDrawer() {
 
       {cartItems.length === 0 ? (
         /* Empty Cart */
-        <div className="flex min-h-[50vh] flex-col items-center justify-center rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] px-5 py-12 text-center shadow-sm">
-          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#F0E9DC]">
+        <div
+          className={`flex min-h-[50vh] flex-col items-center justify-center rounded-2xl border px-5 py-12 text-center shadow-sm ${panelStyle}`}
+        >
+          <div
+            className={`mb-5 flex h-24 w-24 items-center justify-center rounded-full ${
+              isDark ? "bg-[#364A3E]" : "bg-[#F0E9DC]"
+            }`}
+          >
             <FontAwesomeIcon
               icon={faShoppingCart}
-              className="text-4xl text-[#064E3B]"
+              className="text-4xl text-[#D6B98C]"
             />
           </div>
 
-          <h2 className="text-2xl font-extrabold text-[#064E3B]">
+          <h2 className="text-2xl font-extrabold text-[#D6B98C]">
             Your Cart is Empty
           </h2>
 
-          <p className="mt-3 max-w-md text-sm leading-6 text-[#806F59] sm:text-base">
+          <p className={`mt-3 max-w-md text-sm leading-6 sm:text-base ${mutedText}`}>
             You haven't added any products to your cart yet. Explore our
             marketplace and discover products you'd love to have.
           </p>
@@ -101,65 +117,87 @@ function CartDrawer() {
           </button>
         </div>
       ) : (
-        <>
-          <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-            {/* Cart Items */}
-            <div className="min-w-0 rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] p-4 shadow-sm sm:p-6">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DFCE] pb-4">
-                <div>
-                  <h2 className="text-lg font-extrabold text-[#064E3B]">
-                    Your Items
-                  </h2>
-                  <p className="mt-1 text-xs text-[#806F59] sm:text-sm">
-                    Review and update your selected products.
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+          {/* Cart Items */}
+          <div
+            className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-6 ${panelStyle}`}
+          >
+            <div
+              className={`mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-4 ${
+                isDark ? "border-[#53675B]" : "border-[#E9DFCE]"
+              }`}
+            >
+              <div>
+                <h2 className="text-lg font-extrabold text-[#D6B98C]">
+                  Your Items
+                </h2>
 
-                <button
-                  onClick={() => dispatch(cartCleared())}
-                  className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 sm:text-sm"
-                >
-                  <FontAwesomeIcon icon={faTrash} />
-                  Clear Cart
-                </button>
+                <p className={`mt-1 text-xs sm:text-sm ${mutedText}`}>
+                  Review and update your selected products.
+                </p>
               </div>
 
-              <div className="space-y-4">
-                {cartItems.map((item) => (
-                  <CartItem key={item.id} item={item} />
-                ))}
-              </div>
+              <button
+                onClick={() => dispatch(cartCleared())}
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-red-500 transition hover:bg-red-500/10 sm:text-sm"
+              >
+                <FontAwesomeIcon icon={faTrash} />
+                Clear Cart
+              </button>
             </div>
 
-            {/* Order Summary */}
-            <div className="min-w-0 rounded-2xl border border-[#E9DFCE] bg-[#F2EBDD] p-4 shadow-sm sm:p-6 xl:sticky xl:top-24">
-              <div className="mb-4 flex items-center gap-3 border-b border-[#D6B98C] pb-4">
-                <FontAwesomeIcon
-                  icon={faTruckFast}
-                  className="text-xl text-[#064E3B]"
-                />
+            <div className="space-y-4">
+              {cartItems.map((item) => (
+                <CartItem key={item.id} item={item} />
+              ))}
+            </div>
+          </div>
 
-                <div>
-                  <h2 className="font-extrabold text-[#064E3B]">
-                    Order Summary
-                  </h2>
-                  <p className="text-xs text-[#806F59]">
-                    Review your cart total
-                  </p>
-                </div>
-              </div>
+          {/* Order Summary */}
+          <div
+            className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-6 xl:sticky xl:top-24 ${
+              isDark
+                ? "border-[#53675B] bg-[#1D2D24]"
+                : "border-[#E9DFCE] bg-[#F2EBDD]"
+            }`}
+          >
+            <div
+              className={`mb-4 flex items-center gap-3 border-b pb-4 ${
+                isDark ? "border-[#53675B]" : "border-[#D6B98C]"
+              }`}
+            >
+              <FontAwesomeIcon
+                icon={faTruckFast}
+                className="text-xl text-[#D6B98C]"
+              />
 
-              <CartSummary />
+              <div>
+                <h2 className="font-extrabold text-[#D6B98C]">
+                  Order Summary
+                </h2>
 
-              <div className="mt-5 rounded-xl border border-[#D6B98C]/60 bg-[#FFFCF8] p-3">
-                <p className="text-xs leading-5 text-[#806F59]">
-                  You can add or update products in your cart before proceeding
-                  with a purchase. Adding products does not require payment.
+                <p className={`text-xs ${mutedText}`}>
+                  Review your cart total
                 </p>
               </div>
             </div>
+
+            <CartSummary />
+
+            <div
+              className={`mt-5 rounded-xl border p-3 ${
+                isDark
+                  ? "border-[#53675B] bg-[#26372F]"
+                  : "border-[#D6B98C]/60 bg-[#FFFCF8]"
+              }`}
+            >
+              <p className={`text-xs leading-5 ${mutedText}`}>
+                You can add or update products in your cart before proceeding
+                with a purchase. Adding products does not require payment.
+              </p>
+            </div>
           </div>
-        </>
+        </div>
       )}
     </section>
   );
