@@ -1,16 +1,20 @@
 
-import { useEffect, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faXmark,
-  faCartShopping,
+  faShoppingCart,
+  faTrash,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
 
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectCartItems,
+  selectCartCount,
+  cartCleared,
+} from "./cartSlice";
 import { cartClosed } from "../ui/uiSlice";
-import { selectCartItems, cartCleared } from "./cartSlice";
-
 import CartItem from "./CartItem";
 import CartSummary from "./CartSummary";
 
@@ -18,169 +22,128 @@ function CartDrawer() {
   const dispatch = useDispatch();
 
   const isOpen = useSelector((state) => state.ui.cartOpen);
-  const items = useSelector(selectCartItems);
-
-  const drawerRef = useRef(null);
-  const closeButtonRef = useRef(null);
-
-  const closeDrawer = () => {
-    dispatch(cartClosed());
-  };
+  const cartItems = useSelector(selectCartItems);
+  const cartCount = useSelector(selectCartCount);
 
   useEffect(() => {
-    if (!isOpen) return;
-
-    const previousFocus = document.activeElement;
-
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event) => {
+    const handleEscape = (event) => {
       if (event.key === "Escape") {
-        closeDrawer();
+        dispatch(cartClosed());
       }
     };
 
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus();
+      window.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen]);
-
-  const handleCheckout = () => {
-    alert("Thank you for shopping with Isoko! Checkout is a demo feature.");
-  };
-
-  const handleClearCart = () => {
-    dispatch(cartCleared());
-  };
+  }, [dispatch]);
 
   if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 z-[100]">
+  const handleClose = () => {
+    dispatch(cartClosed());
+  };
 
-      {/* Background Overlay */}
+  return (
+    <div className="fixed inset-0 z-[100] flex justify-end">
+      {/* Background */}
       <button
-        onClick={closeDrawer}
+        onClick={handleClose}
         aria-label="Close shopping cart"
-        className="absolute inset-0 h-full w-full bg-black/50"
+        className="absolute inset-0 bg-black/50"
       />
 
-      {/* Cart Drawer */}
-      <aside
-        ref={drawerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cart-title"
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-[#FFFCF8] shadow-2xl"
-      >
-
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between bg-[#064E3B] px-5 py-5 text-[#E9DFCE]">
-
+      {/* Cart Panel */}
+      <aside className="relative flex h-full w-full max-w-xl flex-col bg-[#FFFCF8] shadow-2xl">
+        {/* Header */}
+        <div className="flex items-center justify-between bg-[#064E3B] px-5 py-5 text-[#E9DFCE] sm:px-7">
           <div className="flex items-center gap-3">
             <FontAwesomeIcon
-              icon={faCartShopping}
-              className="text-xl text-[#D6B98C]"
+              icon={faShoppingCart}
+              className="text-2xl text-[#D6B98C]"
             />
 
             <div>
-              <h2
-                id="cart-title"
-                className="text-xl font-extrabold"
-              >
-                Your Shopping Cart
-              </h2>
-
-              <p className="mt-1 text-xs text-[#D6B98C]">
-                {items.reduce((total, item) => total + item.qty, 0)} items
+              <h2 className="text-xl font-bold">Shopping Cart</h2>
+              <p className="text-sm text-[#D6B98C]">
+                {cartCount} {cartCount === 1 ? "item" : "items"} in your cart
               </p>
             </div>
           </div>
 
           <button
-            ref={closeButtonRef}
-            onClick={closeDrawer}
+            onClick={handleClose}
             aria-label="Close cart"
             className="rounded-lg p-2 text-xl transition hover:bg-[#176B45]"
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
-
         </div>
 
-        {items.length === 0 ? (
-
+        {cartItems.length === 0 ? (
           /* Empty Cart */
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-
-            <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#E9DFCE] text-3xl text-[#064E3B]">
-              <FontAwesomeIcon icon={faCartShopping} />
+            <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#E9DFCE]">
+              <FontAwesomeIcon
+                icon={faShoppingCart}
+                className="text-4xl text-[#064E3B]"
+              />
             </div>
 
-            <h3 className="text-xl font-extrabold text-[#064E3B]">
+            <h3 className="text-xl font-bold text-[#064E3B]">
               Your cart is empty
             </h3>
 
-            <p className="mt-2 text-sm text-[#806F59]">
-              Explore our marketplace and add products to your cart.
+            <p className="mt-2 max-w-xs text-sm text-[#806F59]">
+              Explore our marketplace and add products you would like to buy.
             </p>
 
             <button
-              onClick={closeDrawer}
-              className="mt-6 flex items-center gap-2 rounded-xl bg-[#064E3B] px-6 py-3 font-bold text-[#E9DFCE] transition hover:bg-[#176B45]"
+              onClick={handleClose}
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#064E3B] px-6 py-3 font-semibold text-white transition hover:bg-[#176B45]"
             >
               Continue Shopping
               <FontAwesomeIcon icon={faArrowRight} />
             </button>
-
           </div>
-
         ) : (
-
           <>
             {/* Cart Items */}
-            <div className="flex-1 overflow-y-auto px-5">
-
-              <div className="flex items-center justify-between py-4">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
                 <h3 className="font-bold text-[#064E3B]">
-                  Cart Items
+                  Your Items
                 </h3>
 
                 <button
-                  onClick={handleClearCart}
-                  className="text-sm font-semibold text-red-600 hover:underline"
+                  onClick={() => dispatch(cartCleared())}
+                  className="flex items-center gap-2 text-sm font-semibold text-red-600 transition hover:text-red-800"
                 >
+                  <FontAwesomeIcon icon={faTrash} />
                   Clear Cart
                 </button>
               </div>
 
-              {items.map((item) => (
-                <CartItem key={item.id} item={item} />
-              ))}
-
+              <div className="space-y-3">
+                {cartItems.map((item) => (
+                  <CartItem key={item.id} item={item} />
+                ))}
+              </div>
             </div>
 
-            {/* Order Summary and Checkout */}
-            <div className="space-y-4 border-t border-[#D6B98C] p-5">
-
+            {/* Cart Summary */}
+            <div className="max-h-[45%] shrink-0 overflow-y-auto border-t border-[#E9DFCE] bg-[#F2EBDD] p-4 sm:p-6">
               <CartSummary />
-
               <button
-                onClick={handleCheckout}
-                className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#064E3B] px-5 py-4 font-bold text-[#E9DFCE] transition hover:bg-[#176B45]"
+                onClick={handleClose}
+                className="mt-4 w-full rounded-xl border border-[#064E3B] bg-transparent px-5 py-3 font-bold text-[#064E3B] transition hover:bg-[#064E3B] hover:text-white"
               >
-                Proceed to Checkout
-                <FontAwesomeIcon icon={faArrowRight} />
+                Continue Shopping
               </button>
-
             </div>
           </>
-
         )}
-
       </aside>
     </div>
   );
