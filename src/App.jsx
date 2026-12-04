@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faBars,
   faBasketShopping,
   faTruckFast,
   faTags,
@@ -13,7 +14,6 @@ import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import ProductGrid from "./features/products/ProductGrid";
 import CartDrawer from "./features/cart/CartDrawer";
-
 import Categories from "./pages/Categories";
 import CategoryProducts from "./pages/CategoryProducts";
 
@@ -39,16 +39,8 @@ function IsokoDashboard() {
     setActivePage("categories");
   };
 
-  const pageTitles = {
-    orders: "My Orders",
-    wishlist: "My Wishlist",
-    settings: "Settings",
-  };
-
   return (
-    <div className="min-h-screen bg-[#E9DFCE] lg:flex">
-
-      {/* Left Navigation */}
+    <div className="min-h-screen w-full bg-[#E9DFCE]">
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -60,148 +52,146 @@ function IsokoDashboard() {
         onNavigate={handleNavigation}
       />
 
-      {/* Main Content */}
-      <div className="min-w-0 flex-1">
-
+      <div className="min-w-0 w-full">
+        {/* Top Navbar */}
         <Header
-          onMenuClick={() => setSidebarOpen(true)}
           searchValue={searchValue}
           onSearchChange={setSearchValue}
         />
 
+        {/* Hamburger Button Below Navbar */}
+        <div className="px-3 py-3 sm:px-5 lg:px-6">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open sidebar menu"
+            aria-expanded={sidebarOpen}
+            className="rounded-lg bg-[#064E3B] px-4 py-3 text-xl text-[#E9DFCE] shadow-sm transition hover:bg-[#176B45]"
+          >
+            <FontAwesomeIcon icon={faBars} />
+          </button>
+        </div>
+
         <CartDrawer />
 
-        <main className="w-full px-3 py-5 sm:px-5 lg:px-6">
-
+        <main className="w-full px-3 pb-6 sm:px-5 lg:px-6">
           {/* Home Page */}
           {activePage === "home" && (
             <>
-              {/* Hero Section */}
-              <section className="relative overflow-hidden rounded-2xl bg-[#064E3B] p-6 text-[#E9DFCE] shadow-lg md:p-10">
-                <div className="relative z-10 max-w-2xl">
-
-                  <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D6B98C]">
+              <section className="mb-6 grid items-center gap-6 rounded-2xl bg-[#064E3B] p-6 text-[#E9DFCE] md:grid-cols-2 md:p-10">
+                <div>
+                  <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#D6B98C]">
                     Welcome to Isoko
                   </p>
 
-                  <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
-                    Your Favourite Marketplace, All in One Place.
+                  <h1 className="mb-4 text-3xl font-bold leading-tight md:text-5xl">
+                    Your Marketplace, Your Choice.
                   </h1>
 
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-[#E9DFCE]/80 md:text-base">
-                    Discover quality products, explore everyday
-                    essentials and enjoy convenient shopping.
+                  <p className="mb-6 max-w-lg text-sm leading-6 text-[#E9DFCE]/80 md:text-base">
+                    Discover quality products, explore categories,
+                    and enjoy a simple shopping experience.
                   </p>
 
                   <button
-                    onClick={() => handleNavigation("products")}
-                    className="mt-6 inline-flex items-center gap-3 rounded-xl bg-[#D6B98C] px-6 py-3 font-bold text-[#064E3B] transition hover:bg-[#B58A45]"
+                    onClick={() => setActivePage("products")}
+                    className="inline-flex items-center gap-3 rounded-xl bg-[#D6B98C] px-6 py-3 font-bold text-[#064E3B] transition hover:bg-[#E9DFCE]"
                   >
                     Explore Products
                     <FontAwesomeIcon icon={faArrowRight} />
                   </button>
-
                 </div>
 
-                <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full border-[35px] border-[#D6B98C]/10" />
-                <div className="pointer-events-none absolute -bottom-32 right-20 h-80 w-80 rounded-full bg-[#176B45]/50" />
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl bg-[#176B45] p-5">
+                    <FontAwesomeIcon
+                      icon={faBasketShopping}
+                      className="mb-4 text-3xl text-[#D6B98C]"
+                    />
+                    <h3 className="font-bold">Quality Products</h3>
+                    <p className="mt-2 text-sm text-[#E9DFCE]/75">
+                      Explore different products.
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#176B45] p-5">
+                    <FontAwesomeIcon
+                      icon={faTruckFast}
+                      className="mb-4 text-3xl text-[#D6B98C]"
+                    />
+                    <h3 className="font-bold">Easy Shopping</h3>
+                    <p className="mt-2 text-sm text-[#E9DFCE]/75">
+                      Add items to your cart anytime.
+                    </p>
+                  </div>
+
+                  <div className="col-span-2 rounded-2xl bg-[#176B45] p-5">
+                    <FontAwesomeIcon
+                      icon={faTags}
+                      className="mb-3 text-3xl text-[#D6B98C]"
+                    />
+                    <h3 className="font-bold">Explore Categories</h3>
+                    <p className="mt-2 text-sm text-[#E9DFCE]/75">
+                      Find products based on your interests.
+                    </p>
+                  </div>
+                </div>
               </section>
 
-              {/* Benefits */}
-              <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-
-                <div className="flex items-center gap-4 rounded-xl border border-[#D6B98C] bg-[#F2EBDD] p-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#064E3B] text-xl text-[#D6B98C]">
-                    <FontAwesomeIcon icon={faBasketShopping} />
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-[#064E3B]">
-                      Quality Products
-                    </h3>
-                    <p className="mt-1 text-sm text-[#806F59]">
-                      Explore everyday essentials
-                    </p>
-                  </div>
+              <section className="mb-6 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-xl bg-[#FFFCF8] p-5 shadow-sm">
+                  <h3 className="font-bold text-[#064E3B]">
+                    Browse Products
+                  </h3>
+                  <p className="mt-2 text-sm text-[#493326]">
+                    View the available products in our marketplace.
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-xl border border-[#D6B98C] bg-[#F2EBDD] p-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#064E3B] text-xl text-[#D6B98C]">
-                    <FontAwesomeIcon icon={faTruckFast} />
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-[#064E3B]">
-                      Convenient Shopping
-                    </h3>
-                    <p className="mt-1 text-sm text-[#806F59]">
-                      Shop from anywhere
-                    </p>
-                  </div>
+                <div className="rounded-xl bg-[#FFFCF8] p-5 shadow-sm">
+                  <h3 className="font-bold text-[#064E3B]">
+                    Shop by Category
+                  </h3>
+                  <p className="mt-2 text-sm text-[#493326]">
+                    Choose a category to discover related products.
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-xl border border-[#D6B98C] bg-[#F2EBDD] p-4 sm:col-span-2 xl:col-span-1">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#064E3B] text-xl text-[#D6B98C]">
-                    <FontAwesomeIcon icon={faTags} />
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-[#064E3B]">
-                      Great Deals
-                    </h3>
-                    <p className="mt-1 text-sm text-[#806F59]">
-                      Discover affordable products
-                    </p>
-                  </div>
+                <div className="rounded-xl bg-[#FFFCF8] p-5 shadow-sm">
+                  <h3 className="font-bold text-[#064E3B]">
+                    Manage Your Cart
+                  </h3>
+                  <p className="mt-2 text-sm text-[#493326]">
+                    Add, remove, or update items before checkout.
+                  </p>
                 </div>
-
               </section>
             </>
           )}
 
-          {/* All Products Page */}
+          {/* Products Page */}
           {(activePage === "home" || activePage === "products") && (
-            <section className={activePage === "home" ? "mt-9" : ""}>
-
-              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <section>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-widest text-[#B58A45]">
+                  <h2 className="text-2xl font-bold text-[#064E3B]">
                     {activePage === "home"
-                      ? "Explore our market"
-                      : "Our marketplace"}
-                  </p>
-
-                  <h2 className="mt-2 text-2xl font-extrabold text-[#064E3B] md:text-3xl">
-                    {activePage === "home"
-                      ? "Discover Products"
+                      ? "Featured Products"
                       : "All Products"}
                   </h2>
-
-                  <p className="mt-2 text-sm text-[#806F59]">
-                    Browse our complete product collection.
+                  <p className="mt-1 text-sm text-[#493326]">
+                    Discover products available in our marketplace.
                   </p>
                 </div>
 
-                <button
-                  onClick={() => handleNavigation("categories")}
-                  className="inline-flex items-center gap-2 self-start rounded-lg border border-[#064E3B] px-4 py-2 text-sm font-bold text-[#064E3B] transition hover:bg-[#064E3B] hover:text-[#E9DFCE] sm:self-auto"
-                >
-                  <FontAwesomeIcon icon={faTags} />
-                  Browse Categories
-                </button>
-              </div>
-
-              {/* Mobile Search */}
-              <div className="mb-5 md:hidden">
-                <input
-                  type="text"
-                  value={searchValue}
-                  onChange={(event) =>
-                    setSearchValue(event.target.value)
-                  }
-                  placeholder="Search products..."
-                  className="w-full rounded-xl border border-[#D6B98C] bg-[#F2EBDD] px-4 py-3 text-[#064E3B] outline-none focus:border-[#064E3B]"
-                />
+                {activePage === "home" && (
+                  <button
+                    onClick={() => setActivePage("products")}
+                    className="flex items-center gap-2 font-semibold text-[#064E3B] hover:text-[#B58A45]"
+                  >
+                    View All
+                    <FontAwesomeIcon icon={faArrowRight} />
+                  </button>
+                )}
               </div>
 
               <ProductGrid searchTerm={searchValue} />
@@ -213,7 +203,7 @@ function IsokoDashboard() {
             <Categories onSelectCategory={handleSelectCategory} />
           )}
 
-          {/* Selected Category Products */}
+          {/* Products in Selected Category */}
           {activePage === "category-products" && (
             <CategoryProducts
               category={selectedCategory}
@@ -221,35 +211,21 @@ function IsokoDashboard() {
             />
           )}
 
-          {/* Other Navigation Pages */}
-          {pageTitles[activePage] && (
-            <section className="rounded-2xl bg-[#F2EBDD] p-8 text-center">
-              <h1 className="text-2xl font-extrabold text-[#064E3B]">
-                {pageTitles[activePage]}
-              </h1>
-
-              <p className="mt-3 text-[#806F59]">
-                This section is not included in the current workshop
-                requirements yet.
+          {/* Orders Page */}
+          {activePage === "orders" && (
+            <section className="rounded-2xl bg-[#FFFCF8] p-8 text-center shadow-sm">
+              <h2 className="text-2xl font-bold text-[#064E3B]">
+                My Orders
+              </h2>
+              <p className="mt-3 text-[#493326]">
+                Your order history will appear here.
               </p>
             </section>
           )}
 
-          {/* Footer */}
-          <footer className="mt-12 border-t border-[#D6B98C] py-6 text-center">
-            <h3 className="text-lg font-extrabold tracking-widest text-[#064E3B]">
-              ISOKO
-            </h3>
-
-            <p className="mt-2 text-sm text-[#806F59]">
-              Your marketplace. Your choice.
-            </p>
-
-            <p className="mt-3 text-xs text-[#806F59]">
-              © 2026 Isoko Marketplace. All rights reserved.
-            </p>
+          <footer className="mt-10 border-t border-[#064E3B]/15 py-5 text-center text-sm text-[#493326]">
+            © {new Date().getFullYear()} Isoko Marketplace. All rights reserved.
           </footer>
-
         </main>
       </div>
     </div>
