@@ -89,12 +89,15 @@ export const {
   cartCleared,
 } = cartSlice.actions;
 
-// Selectors
+// Cart selectors
 
 export const selectCartItems = (state) => state.cart.items;
 
 export const selectCartCount = (state) =>
-  state.cart.items.reduce((total, item) => total + item.qty, 0);
+  state.cart.items.reduce(
+    (total, item) => total + item.qty,
+    0
+  );
 
 export const selectSubtotal = createSelector(
   [selectCartItems],
@@ -111,10 +114,16 @@ export const selectDiscount = createSelector(
     Math.round(subtotal * (COUPONS[coupon] ?? 0))
 );
 
+// Delivery is free for orders of 65,000 RWF or more.
 export const selectDeliveryFee = createSelector(
   [selectSubtotal],
-  (subtotal) =>
-    subtotal === 0 || subtotal >= 50 ? 0 : 3
+  (subtotal) => {
+    if (subtotal === 0 || subtotal >= 65000) {
+      return 0;
+    }
+
+    return 3900;
+  }
 );
 
 export const selectTotal = createSelector(
