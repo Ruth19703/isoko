@@ -7,6 +7,7 @@ import {
   faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
 
+import { useSelector } from "react-redux";
 import useCategories from "../features/products/useCategories";
 
 function Categories({ onSelectCategory }) {
@@ -17,6 +18,16 @@ function Categories({ onSelectCategory }) {
     refetch,
     isFetching,
   } = useCategories();
+
+  const theme = useSelector((state) => state.ui.theme);
+  const isDark = theme === "dark";
+
+  const cardStyle = isDark
+    ? "border-[#53675B] bg-[#26372F]"
+    : "border-[#E9DFCE] bg-[#FFFCF8]";
+
+  const headingStyle = isDark ? "text-[#F5F0E6]" : "text-[#064E3B]";
+  const mutedStyle = isDark ? "text-[#C5D0C7]" : "text-[#806F59]";
 
   if (isLoading) {
     return (
@@ -31,7 +42,9 @@ function Categories({ onSelectCategory }) {
           {Array.from({ length: 8 }).map((_, index) => (
             <div
               key={index}
-              className="h-24 animate-pulse rounded-2xl bg-[#D6B98C]/40 sm:h-28"
+              className={`h-24 animate-pulse rounded-2xl sm:h-28 ${
+                isDark ? "bg-[#53675B]/50" : "bg-[#D6B98C]/40"
+              }`}
             />
           ))}
         </div>
@@ -41,17 +54,17 @@ function Categories({ onSelectCategory }) {
 
   if (isError) {
     return (
-      <div className="rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] p-6 text-center shadow-sm sm:p-10">
+      <div className={`rounded-2xl border p-6 text-center shadow-sm sm:p-10 ${cardStyle}`}>
         <FontAwesomeIcon
           icon={faTriangleExclamation}
           className="mb-4 text-3xl text-[#B58A45]"
         />
 
-        <h2 className="text-lg font-bold text-[#064E3B] sm:text-xl">
+        <h2 className={`text-lg font-bold sm:text-xl ${headingStyle}`}>
           Unable to load categories
         </h2>
 
-        <p className="mt-2 text-sm text-[#806F59]">
+        <p className={`mt-2 text-sm ${mutedStyle}`}>
           Please check your connection and try again.
         </p>
 
@@ -73,15 +86,15 @@ function Categories({ onSelectCategory }) {
   return (
     <section className="w-full min-w-0">
       <div className="mb-6 sm:mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B58A45] sm:text-sm">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D6B98C] sm:text-sm">
           Explore Isoko
         </p>
 
-        <h1 className="mt-2 text-2xl font-extrabold text-[#064E3B] sm:text-3xl">
+        <h1 className={`mt-2 text-2xl font-extrabold sm:text-3xl ${headingStyle}`}>
           Shop by Categories
         </h1>
 
-        <p className="mt-2 max-w-xl text-sm leading-6 text-[#806F59] sm:text-base">
+        <p className={`mt-2 max-w-xl text-sm leading-6 sm:text-base ${mutedStyle}`}>
           Explore our product collections and choose a category to find what
           you need.
         </p>
@@ -102,29 +115,33 @@ function Categories({ onSelectCategory }) {
               <button
                 key={categorySlug}
                 onClick={() => onSelectCategory(categorySlug)}
-                className="group flex min-h-24 min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] p-4 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#B58A45] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B58A45] focus:ring-offset-2 sm:min-h-28 sm:gap-4 sm:p-5"
+                className={`group flex min-h-24 min-w-0 items-center justify-between gap-3 rounded-2xl border p-4 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#B58A45] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B58A45] focus:ring-offset-2 sm:min-h-28 sm:gap-4 sm:p-5 ${
+                  isDark
+                    ? "border-[#53675B] bg-[#26372F] hover:bg-[#304438] focus:ring-offset-[#17211D]"
+                    : "border-[#E9DFCE] bg-[#FFFCF8] hover:bg-[#F5F0E6] focus:ring-offset-[#F5F0E6]"
+                }`}
               >
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#064E3B] text-lg text-[#D6B98C] transition group-hover:bg-[#176B45] sm:h-12 sm:w-12">
                     <FontAwesomeIcon icon={faLayerGroup} />
                   </div>
 
-                  <h2 className="min-w-0 break-words text-sm font-bold capitalize leading-5 text-[#064E3B] sm:text-base">
+                  <h2 className={`min-w-0 break-words text-sm font-bold capitalize leading-5 sm:text-base ${headingStyle}`}>
                     {categoryName}
                   </h2>
                 </div>
 
                 <FontAwesomeIcon
                   icon={faArrowRight}
-                  className="shrink-0 text-sm text-[#B58A45] transition duration-300 group-hover:translate-x-1"
+                  className="shrink-0 text-sm text-[#D6B98C] transition duration-300 group-hover:translate-x-1"
                 />
               </button>
             );
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] p-8 text-center">
-          <p className="font-semibold text-[#064E3B]">
+        <div className={`rounded-2xl border p-8 text-center ${cardStyle}`}>
+          <p className={`font-semibold ${headingStyle}`}>
             No categories are available right now.
           </p>
         </div>
