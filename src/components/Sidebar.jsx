@@ -6,8 +6,6 @@ import {
   faStore,
   faLayerGroup,
   faBox,
-  faHeart,
-  faGear,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -16,8 +14,6 @@ const navigationItems = [
   { label: "Shop Products", icon: faStore, page: "products" },
   { label: "Categories", icon: faLayerGroup, page: "categories" },
   { label: "My Orders", icon: faBox, page: "orders" },
-  { label: "Wishlist", icon: faHeart, page: "wishlist" },
-  { label: "Settings", icon: faGear, page: "settings" },
 ];
 
 function Sidebar({
@@ -33,16 +29,15 @@ function Sidebar({
 
   return (
     <>
-      {/* Mobile Overlay */}
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40"
         />
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-[#064E3B] text-[#E9DFCE] shadow-2xl transition-transform duration-300 lg:sticky lg:top-0 lg:z-30 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col bg-[#064E3B] text-[#E9DFCE] shadow-2xl transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -60,19 +55,15 @@ function Sidebar({
 
           <button
             onClick={onClose}
-            aria-label="Close navigation menu"
-            className="rounded-lg p-2 text-xl hover:bg-[#176B45] lg:hidden"
+            aria-label="Close sidebar"
+            className="rounded-lg p-2 text-xl transition hover:bg-[#176B45]"
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
         </div>
 
-        {/* Navigation */}
+        {/* Sidebar Links */}
         <nav className="flex-1 space-y-2 p-4">
-          <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-[#D6B98C]">
-            Navigation
-          </p>
-
           {navigationItems.map((item) => (
             <button
               key={item.page}
