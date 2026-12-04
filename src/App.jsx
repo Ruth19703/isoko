@@ -34,6 +34,8 @@ function IsokoDashboard() {
       <CartDrawer />
 
       <main className="mx-auto max-w-[1600px] px-4 py-8 md:px-8">
+
+        {/* Hero Section */}
         <section className="relative overflow-hidden rounded-3xl bg-[#064E3B] p-7 text-[#E9DFCE] shadow-lg md:p-12">
           <div className="relative z-10 max-w-2xl">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D6B98C]">
@@ -66,7 +68,9 @@ function IsokoDashboard() {
           <div className="pointer-events-none absolute -bottom-32 right-20 h-80 w-80 rounded-full bg-[#176B45]/50" />
         </section>
 
+        {/* Benefits Section */}
         <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
           <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm">
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
               <FontAwesomeIcon icon={faBasketShopping} />
@@ -111,9 +115,12 @@ function IsokoDashboard() {
               </p>
             </div>
           </div>
+
         </section>
 
+        {/* Products Section */}
         <section id="products" className="mt-12">
+
           <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#B58A45]">
@@ -134,6 +141,7 @@ function IsokoDashboard() {
             </span>
           </div>
 
+          {/* Mobile Search */}
           <div className="mb-6 md:hidden">
             <input
               type="text"
@@ -144,9 +152,12 @@ function IsokoDashboard() {
             />
           </div>
 
-          <ProductGrid />
+          {/* Filtered Products */}
+          <ProductGrid searchTerm={searchValue} />
+
         </section>
 
+        {/* Footer */}
         <footer className="mt-16 border-t border-[#D6B98C] py-8 text-center">
           <h3 className="text-xl font-extrabold tracking-widest text-[#064E3B]">
             ISOKO
@@ -160,6 +171,7 @@ function IsokoDashboard() {
             © 2026 Isoko Marketplace. All rights reserved.
           </p>
         </footer>
+
       </main>
     </div>
   );
