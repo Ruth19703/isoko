@@ -39,8 +39,12 @@ function IsokoDashboard() {
     setActivePage("categories");
   };
 
+  const toggleSidebar = () => {
+    setSidebarOpen((previousState) => !previousState);
+  };
+
   return (
-    <div className="min-h-screen w-full bg-[#E9DFCE]">
+    <div className="flex min-h-screen w-full bg-[#E9DFCE]">
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -52,7 +56,7 @@ function IsokoDashboard() {
         onNavigate={handleNavigation}
       />
 
-      <div className="min-w-0 w-full">
+      <div className="min-w-0 flex-1">
         {/* Top Navbar */}
         <Header
           searchValue={searchValue}
@@ -62,8 +66,8 @@ function IsokoDashboard() {
         {/* Hamburger Button Below Navbar */}
         <div className="px-3 py-3 sm:px-5 lg:px-6">
           <button
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open sidebar menu"
+            onClick={toggleSidebar}
+            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
             aria-expanded={sidebarOpen}
             className="rounded-lg bg-[#064E3B] px-4 py-3 text-xl text-[#E9DFCE] shadow-sm transition hover:bg-[#176B45]"
           >
@@ -194,7 +198,10 @@ function IsokoDashboard() {
                 )}
               </div>
 
-              <ProductGrid searchTerm={searchValue} />
+              <ProductGrid
+                searchTerm={searchValue}
+                limit={activePage === "home" ? 12 : undefined}
+              />
             </section>
           )}
 
