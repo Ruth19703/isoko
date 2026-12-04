@@ -248,14 +248,34 @@ function IsokoDashboard() {
 
             {/* Orders */}
             {activePage === "orders" && (
-              <section className="rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] p-6 text-center shadow-sm sm:p-10">
-                <h2 className="text-xl font-extrabold text-[#064E3B] sm:text-2xl">
-                  My Orders
-                </h2>
+              <section className="flex min-h-[60vh] w-full items-center justify-center rounded-2xl border border-[#E9DFCE] bg-[#FFFCF8] px-5 py-12 text-center shadow-sm sm:px-10">
+                <div className="mx-auto max-w-md">
+                  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#F0E9DC] text-3xl text-[#064E3B]">
+                    <FontAwesomeIcon icon={faTruckFast} />
+                  </div>
 
-                <p className="mt-3 text-sm leading-6 text-[#806F59]">
-                  Your order history will appear here.
-                </p>
+                  <h1 className="mt-6 text-2xl font-extrabold text-[#064E3B] sm:text-3xl">
+                    No Orders Yet!
+                  </h1>
+
+                  <p className="mt-3 text-sm leading-6 text-[#806F59] sm:text-base">
+                    You haven't placed any orders yet. When you purchase
+                    products from Isoko, you will find your order history,
+                    delivery status, and order details here.
+                  </p>
+
+                  <p className="mt-4 text-sm font-semibold text-[#493326]">
+                    Ready to find something you love?
+                  </p>
+
+                  <button
+                    onClick={() => setActivePage("products")}
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#176B45] active:scale-95"
+                  >
+                    Start Shopping
+                    <FontAwesomeIcon icon={faArrowRight} />
+                  </button>
+                </div>
               </section>
             )}
 
