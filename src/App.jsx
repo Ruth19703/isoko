@@ -12,6 +12,7 @@ import Providers from "./app/Providers";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import ProductGrid from "./features/products/ProductGrid";
+import CartDrawer from "./features/cart/CartDrawer";
 
 function IsokoDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -19,27 +20,22 @@ function IsokoDashboard() {
 
   return (
     <div className="min-h-screen bg-[#E9DFCE]">
-
-      {/* Header */}
       <Header
         onMenuClick={() => setSidebarOpen(true)}
         searchValue={searchValue}
         onSearchChange={setSearchValue}
       />
 
-      {/* Sidebar */}
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
 
+      <CartDrawer />
+
       <main className="mx-auto max-w-[1600px] px-4 py-8 md:px-8">
-
-        {/* Welcome Section */}
         <section className="relative overflow-hidden rounded-3xl bg-[#064E3B] p-7 text-[#E9DFCE] shadow-lg md:p-12">
-
           <div className="relative z-10 max-w-2xl">
-
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#D6B98C]">
               Welcome to Isoko
             </p>
@@ -64,20 +60,14 @@ function IsokoDashboard() {
               Explore Products
               <FontAwesomeIcon icon={faArrowRight} />
             </button>
-
           </div>
 
           <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full border-[35px] border-[#D6B98C]/10" />
-
           <div className="pointer-events-none absolute -bottom-32 right-20 h-80 w-80 rounded-full bg-[#176B45]/50" />
-
         </section>
 
-        {/* Marketplace Overview */}
         <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
           <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm">
-
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
               <FontAwesomeIcon icon={faBasketShopping} />
             </div>
@@ -90,11 +80,9 @@ function IsokoDashboard() {
                 Explore everyday essentials
               </p>
             </div>
-
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm">
-
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
               <FontAwesomeIcon icon={faTruckFast} />
             </div>
@@ -107,11 +95,9 @@ function IsokoDashboard() {
                 Shop from anywhere
               </p>
             </div>
-
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-[#D6B98C] bg-[#F2EBDD] p-5 shadow-sm sm:col-span-2 lg:col-span-1">
-
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#064E3B] text-2xl text-[#D6B98C]">
               <FontAwesomeIcon icon={faTags} />
             </div>
@@ -124,16 +110,11 @@ function IsokoDashboard() {
                 Discover affordable products
               </p>
             </div>
-
           </div>
-
         </section>
 
-        {/* Products Section */}
         <section id="products" className="mt-12">
-
           <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-[#B58A45]">
                 Explore our market
@@ -151,10 +132,8 @@ function IsokoDashboard() {
             <span className="text-sm font-semibold text-[#064E3B]">
               Fresh finds, great choices!
             </span>
-
           </div>
 
-          {/* Mobile Search */}
           <div className="mb-6 md:hidden">
             <input
               type="text"
@@ -166,10 +145,8 @@ function IsokoDashboard() {
           </div>
 
           <ProductGrid />
-
         </section>
 
-        {/* Footer */}
         <footer className="mt-16 border-t border-[#D6B98C] py-8 text-center">
           <h3 className="text-xl font-extrabold tracking-widest text-[#064E3B]">
             ISOKO
@@ -183,7 +160,6 @@ function IsokoDashboard() {
             © 2026 Isoko Marketplace. All rights reserved.
           </p>
         </footer>
-
       </main>
     </div>
   );
