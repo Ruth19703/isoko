@@ -7,7 +7,7 @@ import {
   faMagnifyingGlass,
 } from "@fortawesome/free-solid-svg-icons";
 
-import { useProducts } from "./useProducts";
+import useProducts from "./useProducts";
 import ProductCard from "./ProductCard";
 
 function ProductSkeleton() {
@@ -39,7 +39,7 @@ function ProductGrid({ searchTerm = "" }) {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 8 }).map((_, index) => (
           <ProductSkeleton key={index} />
         ))}
@@ -49,7 +49,7 @@ function ProductGrid({ searchTerm = "" }) {
 
   if (isError) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#E9DFCE] px-6 py-16 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F2EBDD] px-6 py-16 text-center">
         <FontAwesomeIcon
           icon={faTriangleExclamation}
           className="mb-4 text-4xl text-red-600"
@@ -75,26 +75,7 @@ function ProductGrid({ searchTerm = "" }) {
     );
   }
 
-  if (!products || products.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#E9DFCE] py-16 text-center">
-        <FontAwesomeIcon
-          icon={faBoxOpen}
-          className="mb-4 text-5xl text-[#B58A45]"
-        />
-
-        <h3 className="text-xl font-bold text-[#064E3B]">
-          No products found
-        </h3>
-
-        <p className="mt-2 text-sm text-[#806F59]">
-          Please check back later.
-        </p>
-      </div>
-    );
-  }
-
-  const filteredProducts = products.filter((product) => {
+  const filteredProducts = (products || []).filter((product) => {
     const search = searchTerm.trim().toLowerCase();
 
     return (
@@ -106,26 +87,27 @@ function ProductGrid({ searchTerm = "" }) {
 
   if (filteredProducts.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#E9DFCE] px-6 py-16 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F2EBDD] px-6 py-16 text-center">
         <FontAwesomeIcon
-          icon={faMagnifyingGlass}
+          icon={searchTerm ? faMagnifyingGlass : faBoxOpen}
           className="mb-4 text-5xl text-[#B58A45]"
         />
 
         <h3 className="text-xl font-bold text-[#064E3B]">
-          No matching products
+          {searchTerm ? "No matching products" : "No products found"}
         </h3>
 
         <p className="mt-2 text-sm text-[#806F59]">
-          We couldn't find products matching "{searchTerm}".
-          Try another search.
+          {searchTerm
+            ? `We couldn't find products matching "${searchTerm}". Try another search.`
+            : "Please check back later."}
         </p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {filteredProducts.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
