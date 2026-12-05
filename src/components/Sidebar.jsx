@@ -5,21 +5,24 @@ import {
   faStore,
   faLayerGroup,
   faBox,
-  faXmark,
+  faChevronLeft,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useSelector } from "react-redux";
 
 const navigationItems = [
-  { label: "Home", icon: faHouse, page: "home" },
-  { label: "Shop Products", icon: faStore, page: "products" },
-  { label: "Categories", icon: faLayerGroup, page: "categories" },
-  { label: "My Orders", icon: faBox, page: "orders" },
+  { id: "home", label: "Home", icon: faHouse },
+  { id: "products", label: "Shop Products", icon: faStore },
+  { id: "categories", label: "Categories", icon: faLayerGroup },
+  { id: "orders", label: "My Orders", icon: faBox },
 ];
 
 function Sidebar({
   isOpen,
+  onToggle,
   onClose,
+  onHoverOpen,
+  onHoverClose,
   activePage = "home",
   onNavigate,
 }) {
@@ -27,81 +30,121 @@ function Sidebar({
   const isDark = theme === "dark";
 
   return (
-    <aside
-      className={`sticky top-0 h-screen shrink-0 overflow-hidden shadow-xl transition-[width,background-color,color] duration-300 ${
-        isDark
-          ? "bg-[#14251D] text-[#F5F0E6]"
-          : "bg-[#064E3B] text-[#FFFCF8]"
-      } ${
-        isOpen ? "w-[58vw] sm:w-60 lg:w-64" : "w-0"
-      }`}
-    >
-      <div className="flex h-full w-[58vw] flex-col sm:w-60 lg:w-64">
-        {/* Brand */}
+    <>
+      {/* Mobile backdrop */}
+      {isOpen && (
         <div
-          className={`flex items-center justify-between border-b px-4 py-6 sm:px-5 ${
-            isDark ? "border-[#53675B]" : "border-white/10"
+          onClick={onClose}
+          className="fixed inset-0 top-16 z-[80] bg-black/40 sm:top-20 md:hidden"
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        onMouseEnter={onHoverOpen}
+        onMouseLeave={onHoverClose}
+        className={`fixed bottom-0 left-0 top-16 z-[90] flex w-64 flex-col border-r shadow-2xl transition-transform duration-300 ease-in-out sm:top-20 ${
+          isDark
+            ? "border-[#53675B] bg-[#1D2D24] text-[#F5F0E6]"
+            : "border-[#E9DFCE] bg-[#FFFCF8] text-[#493326]"
+        } ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        {/* Sidebar heading */}
+        <div
+          className={`flex items-center justify-between border-b px-5 py-5 ${
+            isDark ? "border-[#53675B]" : "border-[#E9DFCE]"
           }`}
         >
-          <div className="min-w-0">
-            <h2 className="text-xl font-extrabold tracking-widest">
-              ISOKO
+          <div>
+            <h2 className="text-lg font-extrabold text-[#064E3B]">
+              Isoko Menu
             </h2>
-
-            <p className="mt-1 text-xs text-[#D6B98C]">
-              Rwanda's Online Market
+            <p
+              className={`mt-1 text-xs ${
+                isDark ? "text-[#9BA99E]" : "text-[#A08D76]"
+              }`}
+            >
+              Your marketplace
             </p>
           </div>
 
           <button
-            onClick={onClose}
+            onClick={onToggle}
             aria-label="Close sidebar"
-            className="rounded-lg p-2 text-lg transition hover:bg-white/10"
+            className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
+              isDark
+                ? "hover:bg-[#364A3E]"
+                : "hover:bg-[#F0E9DC]"
+            }`}
           >
-            <FontAwesomeIcon icon={faXmark} />
+            <FontAwesomeIcon icon={faChevronLeft} />
           </button>
         </div>
 
-        {/* Menu */}
-        <nav className="flex-1 space-y-2 overflow-y-auto p-3 sm:p-4">
-          {navigationItems.map((item) => (
-            <button
-              key={item.page}
-              onClick={() => onNavigate(item.page)}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition sm:gap-4 sm:px-4 ${
-                activePage === item.page
-                  ? "bg-[#D6B98C] font-bold text-[#064E3B] shadow-sm"
-                  : isDark
-                    ? "text-[#E9DFCE] hover:bg-[#26372F]"
-                    : "text-[#F5F0E6] hover:bg-white/10"
-              }`}
-            >
-              <FontAwesomeIcon
-                icon={item.icon}
-                className="w-5 shrink-0"
-              />
+        {/* Navigation */}
+        <nav className="flex-1 space-y-2 px-3 py-5">
+          <p
+            className={`mb-4 px-3 text-[10px] font-bold uppercase tracking-widest ${
+              isDark ? "text-[#9BA99E]" : "text-[#A08D76]"
+            }`}
+          >
+            Navigation
+          </p>
 
-              <span className="truncate">{item.label}</span>
-            </button>
-          ))}
+          {navigationItems.map((item) => {
+            const isActive = activePage === item.id;
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${
+                  isActive
+                    ? "bg-[#064E3B] text-white shadow-sm"
+                    : isDark
+                      ? "text-[#C5D0C7] hover:bg-[#26372F] hover:text-[#F5F0E6]"
+                      : "text-[#493326] hover:bg-[#F0E9DC] hover:text-[#064E3B]"
+                }`}
+              >
+                <FontAwesomeIcon
+                  icon={item.icon}
+                  className={`w-5 ${
+                    isActive ? "text-[#D6B98C]" : ""
+                  }`}
+                />
+
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Footer */}
+        {/* Sidebar footer */}
         <div
           className={`border-t p-4 ${
-            isDark ? "border-[#53675B]" : "border-white/10"
+            isDark ? "border-[#53675B]" : "border-[#E9DFCE]"
           }`}
         >
-          <p className="text-sm font-semibold">
-            Welcome to Isoko!
-          </p>
+          <div
+            className={`rounded-xl p-4 ${
+              isDark ? "bg-[#26372F]" : "bg-[#F0E9DC]"
+            }`}
+          >
+            <p className="text-sm font-bold text-[#064E3B]">
+              Welcome to Isoko
+            </p>
 
-          <p className="mt-1 text-xs leading-5 text-[#D6B98C]">
-            Discover products from Rwanda.
-          </p>
+            <p
+              className={`mt-1 text-xs leading-5 ${
+                isDark ? "text-[#C5D0C7]" : "text-[#806F59]"
+              }`}
+            >
+              Discover products and enjoy shopping.
+            </p>
+          </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 
