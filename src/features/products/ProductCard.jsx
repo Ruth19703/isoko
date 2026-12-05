@@ -23,13 +23,24 @@ function ProductCard({ product }) {
   const dispatch = useDispatch();
 
   const theme = useSelector((state) => state.ui.theme);
+
+  const cartItem = useSelector((state) =>
+    state.cart.items.find((item) => item.id === product.id)
+  );
+
   const isDark = theme === "dark";
 
   const priceInRwf = Math.round(product.price * USD_TO_RWF);
-  const isOutOfStock = product.stock <= 0;
+  const stock = product.stock ?? 0;
+  const quantityInCart = cartItem?.qty ?? 0;
+
+  const isOutOfStock = stock <= 0;
+  const isStockLimitReached = quantityInCart >= stock;
+
+  const isUnavailable = isOutOfStock || isStockLimitReached;
 
   const handleAddToCart = () => {
-    if (isOutOfStock) return;
+    if (isUnavailable) return;
 
     dispatch(
       itemAdded({
@@ -37,7 +48,7 @@ function ProductCard({ product }) {
         title: product.title,
         price: priceInRwf,
         thumbnail: product.thumbnail,
-        stock: product.stock,
+        stock,
       })
     );
   };
@@ -74,6 +85,12 @@ function ProductCard({ product }) {
             Out of Stock
           </span>
         )}
+
+        {!isOutOfStock && isStockLimitReached && (
+          <span className="absolute left-3 top-3 rounded-lg bg-[#B58A45] px-2 py-1 text-[10px] font-bold text-white sm:text-xs">
+            Stock Limit Reached
+          </span>
+        )}
       </div>
 
       {/* Product Details */}
@@ -98,12 +115,9 @@ function ProductCard({ product }) {
           {product.description}
         </p>
 
-        {/* Rating */}
+        {/* Rating and Stock */}
         <div className="mt-3 flex items-center gap-1 text-xs">
-          <FontAwesomeIcon
-            icon={faStar}
-            className="text-[#D6B98C]"
-          />
+          <FontAwesomeIcon icon={faStar} className="text-[#D6B98C]" />
 
           <span
             className={`font-semibold ${
@@ -118,9 +132,19 @@ function ProductCard({ product }) {
               isDark ? "text-[#9BA99E]" : "text-[#A08D76]"
             }
           >
-            ({product.stock} in stock)
+            ({stock} in stock)
           </span>
         </div>
+
+        {quantityInCart > 0 && (
+          <p
+            className={`mt-2 text-xs font-semibold ${
+              isDark ? "text-[#D6B98C]" : "text-[#176B45]"
+            }`}
+          >
+            {quantityInCart} already in your cart
+          </p>
+        )}
 
         {/* Price */}
         <div
@@ -147,10 +171,11 @@ function ProductCard({ product }) {
 
         {/* Add to Cart */}
         <button
+          type="button"
           onClick={handleAddToCart}
-          disabled={isOutOfStock}
+          disabled={isUnavailable}
           className={`mt-auto flex w-full items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold transition sm:text-sm ${
-            isOutOfStock
+            isUnavailable
               ? isDark
                 ? "cursor-not-allowed bg-[#364A3E] text-[#9BA99E]"
                 : "cursor-not-allowed bg-[#E9DFCE] text-[#806F59]"
@@ -158,10 +183,14 @@ function ProductCard({ product }) {
           }`}
         >
           <FontAwesomeIcon
-            icon={isOutOfStock ? faCheck : faCartPlus}
+            icon={isUnavailable ? faCheck : faCartPlus}
           />
 
-          {isOutOfStock ? "Unavailable" : "Add to Cart"}
+          {isOutOfStock
+            ? "Unavailable"
+            : isStockLimitReached
+              ? "Stock Limit Reached"
+              : "Add to Cart"}
         </button>
       </div>
     </article>

@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import cartReducer from "../features/cart/cartSlice";
 import uiReducer from "../features/ui/uiSlice";
+import ordersReducer from "../features/orders/ordersSlice";
 
 // Load saved cart from localStorage
 function loadCart() {
@@ -16,26 +17,49 @@ function loadCart() {
   }
 }
 
+// Load saved orders from localStorage
+function loadOrders() {
+  try {
+    const savedOrders = localStorage.getItem("isoko-orders");
+
+    return savedOrders
+      ? JSON.parse(savedOrders)
+      : undefined;
+  } catch (error) {
+    console.error("Could not load saved orders:", error);
+    return undefined;
+  }
+}
+
 // Create Redux store
 export const store = configureStore({
   reducer: {
     cart: cartReducer,
     ui: uiReducer,
+    orders: ordersReducer,
   },
 
   preloadedState: {
     cart: loadCart(),
+    orders: loadOrders(),
   },
 });
 
-// Save cart whenever Redux state changes
+// Save cart and orders whenever Redux state changes
 store.subscribe(() => {
   try {
+    const state = store.getState();
+
     localStorage.setItem(
       "isoko-cart",
-      JSON.stringify(store.getState().cart)
+      JSON.stringify(state.cart)
+    );
+
+    localStorage.setItem(
+      "isoko-orders",
+      JSON.stringify(state.orders)
     );
   } catch (error) {
-    console.error("Could not save cart:", error);
+    console.error("Could not save Isoko data:", error);
   }
 });

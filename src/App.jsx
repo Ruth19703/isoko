@@ -32,8 +32,10 @@ import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import EntryPage from "./components/EntryPage";
 import CartDrawer from "./features/cart/CartDrawer";
+
 import Categories from "./pages/Categories";
 import CategoryProducts from "./pages/CategoryProducts";
+import ProductGrid from "./features/products/ProductGrid";
 
 import { cartOpened, cartClosed } from "./features/ui/uiSlice";
 
@@ -55,6 +57,7 @@ function IsokoDashboard() {
 
   const textColor = isDark ? "text-[#FFFBEA]" : "text-[#302B29]";
   const mutedText = isDark ? "text-[#C8D9CE]" : "text-[#68776D]";
+
   const sectionCard = isDark
     ? "border-[#315447] bg-[#1D382E]"
     : "border-[#DCE9DF] bg-white";
@@ -102,6 +105,7 @@ function IsokoDashboard() {
     };
   }, [cartItems]);
 
+  // MAIN NAVIGATION
   const handleNavigation = (page) => {
     dispatch(cartClosed());
     setShowOrderNotice(false);
@@ -112,25 +116,30 @@ function IsokoDashboard() {
       return;
     }
 
-    const destination = page === "products" ? "categories" : page;
-
-    if (destination === "about" || destination === "contact") {
+    // About and Contact are sections inside the Home page.
+    if (page === "about" || page === "contact") {
       setActivePage("home");
 
       requestAnimationFrame(() => {
         document
-          .getElementById(destination)
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          .getElementById(page)
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
       });
 
       return;
     }
 
-    setActivePage(destination);
+    // Products and Categories are separate pages.
+    // Products no longer redirects to Categories.
+    setActivePage(page);
     setSelectedCategory("");
     setSearchValue("");
   };
 
+  // SELECT A CATEGORY
   const handleSelectCategory = (category) => {
     dispatch(cartClosed());
     setSelectedCategory(category);
@@ -138,16 +147,19 @@ function IsokoDashboard() {
     setSidebarOpen(false);
   };
 
+  // RETURN TO CATEGORIES
   const handleBackToCategories = () => {
     setSelectedCategory("");
     setActivePage("categories");
   };
 
+  // OPEN CART
   const handleViewCart = () => {
     setShowOrderNotice(false);
     dispatch(cartOpened());
   };
 
+  // TEAM INFORMATION
   const teamMembers = [
     {
       name: "NIYOMUBYEYI Nadine",
@@ -185,7 +197,9 @@ function IsokoDashboard() {
       <Header
         searchValue={searchValue}
         onSearchChange={setSearchValue}
-        onToggleSidebar={() => setSidebarOpen((previous) => !previous)}
+        onToggleSidebar={() =>
+          setSidebarOpen((previous) => !previous)
+        }
       />
 
       {/* DESKTOP SIDEBAR HOVER AREA */}
@@ -198,7 +212,9 @@ function IsokoDashboard() {
       {/* SIDEBAR */}
       <Sidebar
         isOpen={sidebarOpen}
-        onToggle={() => setSidebarOpen((previous) => !previous)}
+        onToggle={() =>
+          setSidebarOpen((previous) => !previous)
+        }
         onClose={() => setSidebarOpen(false)}
         onHoverOpen={() => setSidebarOpen(true)}
         onHoverClose={() => setSidebarOpen(false)}
@@ -233,7 +249,9 @@ function IsokoDashboard() {
 
                       <h1
                         className={`text-2xl font-extrabold sm:text-3xl ${
-                          isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                          isDark
+                            ? "text-[#F4D84A]"
+                            : "text-[#064E3B]"
                         }`}
                       >
                         Market Overview
@@ -300,7 +318,9 @@ function IsokoDashboard() {
 
                         <p
                           className={`text-2xl font-extrabold sm:text-3xl ${
-                            isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                            isDark
+                              ? "text-[#F4D84A]"
+                              : "text-[#064E3B]"
                           }`}
                         >
                           {stat.value}
@@ -314,12 +334,16 @@ function IsokoDashboard() {
                   </div>
 
                   {/* CART ACTIVITY */}
-                  <div className={`rounded-2xl border p-5 shadow-sm sm:p-6 ${sectionCard}`}>
+                  <div
+                    className={`rounded-2xl border p-5 shadow-sm sm:p-6 ${sectionCard}`}
+                  >
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <h2
                           className={`text-lg font-extrabold ${
-                            isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                            isDark
+                              ? "text-[#F4D84A]"
+                              : "text-[#064E3B]"
                           }`}
                         >
                           Cart Activity
@@ -344,22 +368,29 @@ function IsokoDashboard() {
                           return (
                             <div key={item.id}>
                               <div className="mb-2 flex items-center justify-between gap-3">
-                                <span className={`truncate text-sm font-semibold ${textColor}`}>
+                                <span
+                                  className={`truncate text-sm font-semibold ${textColor}`}
+                                >
                                   {item.title}
                                 </span>
 
                                 <span
                                   className={`shrink-0 text-sm font-bold ${
-                                    isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                                    isDark
+                                      ? "text-[#F4D84A]"
+                                      : "text-[#064E3B]"
                                   }`}
                                 >
-                                  {item.qty} {item.qty === 1 ? "item" : "items"}
+                                  {item.qty}{" "}
+                                  {item.qty === 1 ? "item" : "items"}
                                 </span>
                               </div>
 
                               <div
                                 className={`h-3 overflow-hidden rounded-full ${
-                                  isDark ? "bg-[#315447]" : "bg-[#E5EEE7]"
+                                  isDark
+                                    ? "bg-[#315447]"
+                                    : "bg-[#E5EEE7]"
                                 }`}
                               >
                                 <div
@@ -383,7 +414,9 @@ function IsokoDashboard() {
 
                         <h3
                           className={`font-bold ${
-                            isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                            isDark
+                              ? "text-[#F4D84A]"
+                              : "text-[#064E3B]"
                           }`}
                         >
                           Your cart is empty
@@ -395,10 +428,10 @@ function IsokoDashboard() {
                         </p>
 
                         <button
-                          onClick={() => setActivePage("categories")}
+                          onClick={() => handleNavigation("products")}
                           className="mt-5 rounded-xl bg-[#064E3B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#176B45]"
                         >
-                          Explore Categories
+                          Explore Products
                         </button>
                       </div>
                     )}
@@ -431,7 +464,9 @@ function IsokoDashboard() {
 
                       <h2
                         className={`text-2xl font-extrabold sm:text-3xl ${
-                          isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                          isDark
+                            ? "text-[#F4D84A]"
+                            : "text-[#064E3B]"
                         }`}
                       >
                         About Isoko
@@ -480,7 +515,9 @@ function IsokoDashboard() {
 
                       <h3
                         className={`text-xl font-extrabold ${
-                          isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                          isDark
+                            ? "text-[#F4D84A]"
+                            : "text-[#064E3B]"
                         }`}
                       >
                         Shopping made simple
@@ -774,13 +811,18 @@ function IsokoDashboard() {
                         </p>
 
                         <div className={`mt-5 space-y-3 border-t pt-5 ${
-                          isDark ? "border-[#315447]" : "border-[#DCE9DF]"
+                          isDark
+                            ? "border-[#315447]"
+                            : "border-[#DCE9DF]"
                         }`}>
                           <a
                             href={`mailto:${member.email}`}
                             className={`flex items-center gap-3 text-sm transition hover:text-[#167354] ${mutedText}`}
                           >
-                            <FontAwesomeIcon icon={faEnvelope} className="w-4 text-[#167354]" />
+                            <FontAwesomeIcon
+                              icon={faEnvelope}
+                              className="w-4 text-[#167354]"
+                            />
                             <span className="break-all">{member.email}</span>
                           </a>
 
@@ -788,7 +830,10 @@ function IsokoDashboard() {
                             href={`tel:${member.phone.replace(/\s/g, "")}`}
                             className={`flex items-center gap-3 text-sm transition hover:text-[#167354] ${mutedText}`}
                           >
-                            <FontAwesomeIcon icon={faPhone} className="w-4 text-[#167354]" />
+                            <FontAwesomeIcon
+                              icon={faPhone}
+                              className="w-4 text-[#167354]"
+                            />
                             {member.phone}
                           </a>
                         </div>
@@ -903,10 +948,15 @@ function IsokoDashboard() {
                   </div>
 
                   <div className={`mt-8 grid gap-4 border-t pt-6 sm:grid-cols-2 ${
-                    isDark ? "border-[#315447]" : "border-[#DCE9DF]"
+                    isDark
+                      ? "border-[#315447]"
+                      : "border-[#DCE9DF]"
                   }`}>
                     <div className="flex items-center gap-3">
-                      <FontAwesomeIcon icon={faLocationDot} className="text-[#167354]" />
+                      <FontAwesomeIcon
+                        icon={faLocationDot}
+                        className="text-[#167354]"
+                      />
                       <div>
                         <p className={`text-sm font-bold ${textColor}`}>
                           Location
@@ -918,7 +968,10 @@ function IsokoDashboard() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <FontAwesomeIcon icon={faGlobe} className="text-[#167354]" />
+                      <FontAwesomeIcon
+                        icon={faGlobe}
+                        className="text-[#167354]"
+                      />
                       <div>
                         <p className={`text-sm font-bold ${textColor}`}>
                           Online Marketplace
@@ -954,15 +1007,43 @@ function IsokoDashboard() {
                     </div>
 
                     <button
-                      onClick={() => handleNavigation("categories")}
+                      onClick={() => handleNavigation("products")}
                       className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#F4D84A] px-6 py-4 text-sm font-extrabold text-[#064E3B] transition hover:bg-[#FFF0A0]"
                     >
-                      Start Exploring
+                      Explore Products
                       <FontAwesomeIcon icon={faArrowRight} />
                     </button>
                   </div>
                 </section>
               </>
+            )}
+
+            {/* ALL PRODUCTS */}
+            {activePage === "products" && (
+              <section className="space-y-6 pt-6">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#167354]">
+                    Isoko Marketplace
+                  </p>
+
+                  <h1
+                    className={`mt-2 text-2xl font-extrabold sm:text-3xl ${
+                      isDark
+                        ? "text-[#F4D84A]"
+                        : "text-[#064E3B]"
+                    }`}
+                  >
+                    All Products
+                  </h1>
+
+                  <p className={`mt-2 text-sm leading-6 ${mutedText}`}>
+                    Explore our marketplace, discover products, and find
+                    exactly what you are looking for.
+                  </p>
+                </div>
+
+                <ProductGrid searchTerm={searchValue} />
+              </section>
             )}
 
             {/* CATEGORIES */}
@@ -1004,19 +1085,38 @@ function IsokoDashboard() {
                   </h3>
 
                   <div className="mt-3 flex flex-col items-start gap-2 text-sm">
-                    <button onClick={() => handleNavigation("home")} className="transition hover:text-[#167354]">
+                    <button
+                      onClick={() => handleNavigation("home")}
+                      className="transition hover:text-[#167354]"
+                    >
                       Home
                     </button>
 
-                    <button onClick={() => handleNavigation("about")} className="transition hover:text-[#167354]">
+                    <button
+                      onClick={() => handleNavigation("products")}
+                      className="transition hover:text-[#167354]"
+                    >
+                      Products
+                    </button>
+
+                    <button
+                      onClick={() => handleNavigation("about")}
+                      className="transition hover:text-[#167354]"
+                    >
                       About Isoko
                     </button>
 
-                    <button onClick={() => handleNavigation("categories")} className="transition hover:text-[#167354]">
+                    <button
+                      onClick={() => handleNavigation("categories")}
+                      className="transition hover:text-[#167354]"
+                    >
                       Categories
                     </button>
 
-                    <button onClick={() => handleNavigation("contact")} className="transition hover:text-[#167354]">
+                    <button
+                      onClick={() => handleNavigation("contact")}
+                      className="transition hover:text-[#167354]"
+                    >
                       Contact Us
                     </button>
                   </div>
@@ -1029,21 +1129,33 @@ function IsokoDashboard() {
 
                   <div className="mt-3 space-y-2 text-sm">
                     <p>NIYOMUBYEYI Nadine</p>
-                    <a href="mailto:nadine123@gmail.com" className="block transition hover:text-[#167354]">
+                    <a
+                      href="mailto:nadine123@gmail.com"
+                      className="block transition hover:text-[#167354]"
+                    >
                       nadine123@gmail.com
                     </a>
+
                     <p>Ruth WARANYIYERETSE</p>
-                    <a href="mailto:ruth@example.com" className="block transition hover:text-[#167354]">
+                    <a
+                      href="mailto:ruth@example.com"
+                      className="block transition hover:text-[#167354]"
+                    >
                       ruth@example.com
                     </a>
                   </div>
                 </div>
               </div>
 
-              <div className={`mt-7 border-t pt-5 text-center text-xs ${
-                isDark ? "border-[#315447]" : "border-[#DCE9DF]"
-              }`}>
+              <div
+                className={`mt-7 border-t pt-5 text-center text-xs ${
+                  isDark
+                    ? "border-[#315447]"
+                    : "border-[#DCE9DF]"
+                }`}
+              >
                 © {new Date().getFullYear()} Isoko Marketplace. All rights reserved.
+
                 <p className="mt-2">
                   Built with care for a better shopping experience.
                 </p>
@@ -1082,7 +1194,9 @@ function IsokoDashboard() {
               <h2
                 id="order-notice-title"
                 className={`text-xl font-extrabold sm:text-2xl ${
-                  isDark ? "text-[#F4D84A]" : "text-[#064E3B]"
+                  isDark
+                    ? "text-[#F4D84A]"
+                    : "text-[#064E3B]"
                 }`}
               >
                 Complete Your Purchase First
