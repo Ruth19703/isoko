@@ -5,13 +5,19 @@ import {
   faMagnifyingGlass,
   faBell,
   faCartShopping,
+  faMoon,
+  faSun,
+  faBars,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useDispatch, useSelector } from "react-redux";
 import { selectCartCount } from "../features/cart/cartSlice";
-import { cartOpened } from "../features/ui/uiSlice";
+import {
+  cartOpened,
+  themeToggled,
+} from "../features/ui/uiSlice";
 
-function Header({ searchValue, onSearchChange }) {
+function Header({ searchValue, onSearchChange, onToggleSidebar }) {
   const dispatch = useDispatch();
 
   const cartCount = useSelector(selectCartCount);
@@ -20,42 +26,49 @@ function Header({ searchValue, onSearchChange }) {
 
   return (
     <header
-      className={`sticky top-0 z-30 w-full border-b shadow-md transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[100] h-16 border-b shadow-sm sm:h-20 ${
         isDark
-          ? "border-[#53675B] bg-[#14251D] text-[#F5F0E6]"
-          : "border-white/10 bg-[#064E3B] text-[#FFFCF8]"
+          ? "border-[#53675B] bg-[#1D2D24] text-[#F5F0E6]"
+          : "border-[#E9DFCE] bg-[#FFFCF8] text-[#493326]"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1800px] items-center justify-between gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:px-7">
-        {/* Store Logo */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D6B98C] text-[#064E3B] sm:h-11 sm:w-11">
-            <FontAwesomeIcon icon={faStore} className="text-lg sm:text-xl" />
+      <div className="flex h-full items-center gap-3 px-3 sm:gap-5 sm:px-6 lg:px-8">
+        {/* Menu */}
+        <button
+          onClick={onToggleSidebar}
+          aria-label="Toggle sidebar"
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
+            isDark
+              ? "text-[#F5F0E6] hover:bg-[#364A3E]"
+              : "text-[#064E3B] hover:bg-[#F0E9DC]"
+          }`}
+        >
+          <FontAwesomeIcon icon={faBars} className="text-lg" />
+        </button>
+
+        {/* Logo */}
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#064E3B] text-[#D6B98C]">
+            <FontAwesomeIcon icon={faStore} />
           </div>
 
-          <div>
-            <span className="text-lg font-extrabold tracking-wider sm:text-2xl">
-              ISOKO
-            </span>
-
-            <p className="hidden text-[10px] tracking-wide text-[#D6B98C] sm:block">
-              RWANDA'S ONLINE MARKET
-            </p>
-          </div>
+          <span className="text-xl font-extrabold tracking-tight text-[#064E3B]">
+            Isoko
+          </span>
         </div>
 
-        {/* Desktop Search */}
-        <div className="hidden max-w-2xl flex-1 px-4 md:block">
+        {/* Search */}
+        <div className="mx-auto hidden max-w-xl flex-1 md:block">
           <div
-            className={`flex items-center gap-3 rounded-xl border px-4 py-3 transition focus-within:ring-2 ${
+            className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${
               isDark
-                ? "border-[#53675B] bg-[#26372F] text-[#F5F0E6] focus-within:border-[#D6B98C] focus-within:ring-[#D6B98C]/20"
-                : "border-[#D6B98C]/30 bg-[#F5F0E6] text-[#493326] focus-within:border-[#D6B98C] focus-within:ring-[#D6B98C]/30"
+                ? "border-[#53675B] bg-[#26372F]"
+                : "border-[#E9DFCE] bg-white"
             }`}
           >
             <FontAwesomeIcon
               icon={faMagnifyingGlass}
-              className="text-[#B58A45]"
+              className="text-[#D6B98C]"
             />
 
             <input
@@ -63,18 +76,23 @@ function Header({ searchValue, onSearchChange }) {
               value={searchValue}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search products..."
-              aria-label="Search products"
-              className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-[#A18E77]"
+              className={`w-full bg-transparent text-sm outline-none ${
+                isDark
+                  ? "text-[#F5F0E6] placeholder:text-[#9BA99E]"
+                  : "text-[#493326] placeholder:text-[#A08D76]"
+              }`}
             />
           </div>
         </div>
 
-        {/* Header Actions */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+        {/* Actions */}
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
           <button
             aria-label="Notifications"
-            className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg transition sm:h-11 sm:w-11 sm:text-xl ${
-              isDark ? "hover:bg-white/10" : "hover:bg-white/10"
+            className={`hidden h-10 w-10 items-center justify-center rounded-xl transition sm:flex ${
+              isDark
+                ? "hover:bg-[#364A3E]"
+                : "hover:bg-[#F0E9DC]"
             }`}
           >
             <FontAwesomeIcon icon={faBell} />
@@ -82,16 +100,31 @@ function Header({ searchValue, onSearchChange }) {
 
           <button
             onClick={() => dispatch(cartOpened())}
-            aria-label={`Open cart, ${cartCount} items`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl text-lg transition hover:bg-white/10 sm:h-11 sm:w-11 sm:text-xl"
+            aria-label="Open shopping cart"
+            className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition ${
+              isDark
+                ? "hover:bg-[#364A3E]"
+                : "hover:bg-[#F0E9DC]"
+            }`}
           >
-            <FontAwesomeIcon icon={faCartShopping} />
+            <FontAwesomeIcon
+              icon={faCartShopping}
+              className="text-lg text-[#064E3B]"
+            />
 
             {cartCount > 0 && (
-              <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[#064E3B] bg-[#D6B98C] px-1 text-[10px] font-extrabold text-[#064E3B]">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D6B98C] px-1 text-[10px] font-bold text-[#493326]">
                 {cartCount}
               </span>
             )}
+          </button>
+
+          <button
+            onClick={() => dispatch(themeToggled())}
+            aria-label="Toggle theme"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#064E3B] text-[#D6B98C] transition hover:bg-[#176B45]"
+          >
+            <FontAwesomeIcon icon={isDark ? faSun : faMoon} />
           </button>
         </div>
       </div>

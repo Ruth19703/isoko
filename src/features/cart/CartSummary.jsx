@@ -5,6 +5,7 @@ import {
   faTag,
   faCheckCircle,
   faXmark,
+  faTicket,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -16,6 +17,11 @@ import {
   couponSubmitted,
   couponRemoved,
 } from "./cartSlice";
+
+const COUPON_RATES = {
+  MURAKOZE10: 10,
+  ISOKO20: 20,
+};
 
 function formatPrice(price) {
   return new Intl.NumberFormat("en-RW", {
@@ -35,102 +41,135 @@ function CartSummary() {
   const discount = useSelector(selectDiscount);
   const deliveryFee = useSelector(selectDeliveryFee);
   const total = useSelector(selectTotal);
+
   const coupon = useSelector((state) => state.cart.coupon);
+  const couponError = useSelector((state) => state.cart.couponError);
 
   const [couponCode, setCouponCode] = useState("");
-  const [couponMessage, setCouponMessage] = useState("");
 
-  const mutedText = isDark ? "text-[#C5D0C7]" : "text-[#806F59]";
-  const mainText = isDark ? "text-[#F5F0E6]" : "text-[#493326]";
-  const valueText = isDark ? "text-[#D6B98C]" : "text-[#064E3B]";
+  const couponPercentage = coupon
+    ? COUPON_RATES[coupon] || 0
+    : 0;
+
+  const mutedText = isDark
+    ? "text-[#C5D0C7]"
+    : "text-[#806F59]";
+
+  const mainText = isDark
+    ? "text-[#F5F0E6]"
+    : "text-[#493326]";
+
+  const valueText = isDark
+    ? "text-[#D6B98C]"
+    : "text-[#064E3B]";
+
+  const cardStyle = isDark
+    ? "border-[#53675B] bg-[#26372F]"
+    : "border-[#E9DFCE] bg-[#FFFCF8]";
 
   const handleApplyCoupon = (event) => {
     event.preventDefault();
 
-    if (!couponCode.trim()) {
-      setCouponMessage("Please enter a coupon code.");
-      return;
-    }
+    if (!couponCode.trim()) return;
 
-    const result = dispatch(couponSubmitted(couponCode.trim()));
+    const code = couponCode.trim().toUpperCase();
 
-    if (result.payload?.success) {
-      setCouponMessage("Coupon applied successfully!");
+    dispatch(couponSubmitted(code));
+
+    if (COUPON_RATES[code]) {
       setCouponCode("");
-    } else {
-      setCouponMessage("Invalid coupon code. Please try again.");
     }
   };
 
   const handleRemoveCoupon = () => {
     dispatch(couponRemoved());
-    setCouponMessage("");
+    setCouponCode("");
   };
 
   return (
     <div className="space-y-4">
-      <h3 className={`text-lg font-bold ${valueText}`}>
-        Order Summary
-      </h3>
 
-      {/* Coupon */}
-      <div
-        className={`rounded-xl border p-3 ${
-          isDark
-            ? "border-[#53675B] bg-[#26372F]"
-            : "border-[#D6B98C] bg-[#FFFCF8]"
-        }`}
-      >
+      {/* Summary heading */}
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#064E3B] text-[#D6B98C]">
+          <FontAwesomeIcon icon={faTicket} />
+        </div>
+
+        <div>
+          <h3 className={`text-lg font-extrabold ${valueText}`}>
+            Order Summary
+          </h3>
+
+          <p className={`text-xs ${mutedText}`}>
+            Your shopping breakdown
+          </p>
+        </div>
+      </div>
+
+      {/* Coupon section */}
+      <div className={`rounded-xl border p-3 sm:p-4 ${cardStyle}`}>
+
+        <label
+          htmlFor="coupon-code"
+          className={`mb-3 flex items-center gap-2 text-sm font-bold ${valueText}`}
+        >
+          <FontAwesomeIcon icon={faTag} />
+          Discount Coupon
+        </label>
+
         {coupon ? (
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2">
-              <FontAwesomeIcon
-                icon={faCheckCircle}
-                className="text-green-500"
-              />
+          <div className="rounded-lg border border-[#D6B98C]/50 bg-[#D6B98C]/10 p-3">
+            <div className="flex items-center justify-between gap-3">
 
-              <div className="min-w-0">
-                <p className={`text-sm font-bold ${valueText}`}>
-                  {coupon.code}
-                </p>
+              <div className="flex min-w-0 items-center gap-2">
+                <FontAwesomeIcon
+                  icon={faCheckCircle}
+                  className="shrink-0 text-[#176B45]"
+                />
 
-                <p className="text-xs text-green-500">
-                  {coupon.discount}% discount applied
-                </p>
+                <div className="min-w-0">
+                  <p className={`text-sm font-extrabold ${valueText}`}>
+                    {coupon}
+                  </p>
+
+                  <p className="text-xs font-medium text-[#176B45]">
+                    {couponPercentage}% discount applied
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <button
-              onClick={handleRemoveCoupon}
-              aria-label="Remove coupon"
-              className="rounded-lg p-2 text-red-500 transition hover:bg-red-500/10"
-            >
-              <FontAwesomeIcon icon={faXmark} />
-            </button>
+              <button
+                type="button"
+                onClick={handleRemoveCoupon}
+                aria-label="Remove coupon"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleApplyCoupon}>
-            <label className={`mb-2 flex items-center gap-2 text-sm font-semibold ${valueText}`}>
-              <FontAwesomeIcon icon={faTag} />
-              Have a coupon code?
-            </label>
+            <div className="flex flex-col gap-2 min-[420px]:flex-row">
 
-            <div className="flex gap-2">
               <input
+                id="coupon-code"
                 type="text"
                 value={couponCode}
                 onChange={(event) => setCouponCode(event.target.value)}
                 placeholder="Enter coupon code"
-                className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none transition focus:border-[#D6B98C] ${
+                autoComplete="off"
+                className={`min-w-0 flex-1 rounded-lg border px-3 py-3 text-sm outline-none transition focus:border-[#D6B98C] focus:ring-2 focus:ring-[#D6B98C]/30 ${
                   isDark
                     ? "border-[#53675B] bg-[#1D2D24] text-[#F5F0E6] placeholder:text-[#9BA99E]"
-                    : "border-[#D6B98C] bg-white text-[#26352C] placeholder:text-[#806F59]"
+                    : "border-[#D6B98C] bg-white text-[#493326] placeholder:text-[#806F59]"
                 }`}
               />
 
               <button
                 type="submit"
-                className="rounded-lg bg-[#064E3B] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#176B45]"
+                disabled={!couponCode.trim()}
+                className="rounded-lg bg-[#064E3B] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#176B45] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B98C]"
               >
                 Apply
               </button>
@@ -138,69 +177,89 @@ function CartSummary() {
           </form>
         )}
 
-        {couponMessage && (
-          <p className={`mt-2 text-xs ${mutedText}`}>
-            {couponMessage}
+        {/* Redux coupon error */}
+        {couponError && (
+          <p
+            role="alert"
+            className="mt-3 text-xs font-semibold text-red-500"
+          >
+            {couponError}
           </p>
         )}
 
         {!coupon && (
-          <p className={`mt-2 text-xs ${mutedText}`}>
-            Try MURAKOZE10 or ISOKO20.
+          <p className={`mt-3 text-xs leading-5 ${mutedText}`}>
+            Try these codes: <strong>MURAKOZE10</strong> for 10% off
+            or <strong> ISOKO20</strong> for 20% off.
           </p>
         )}
       </div>
 
-      {/* Price Breakdown */}
-      <div
-        className={`space-y-3 rounded-xl p-4 ${
-          isDark ? "bg-[#26372F]" : "bg-[#FFFCF8]"
-        }`}
-      >
+      {/* Price breakdown */}
+      <div className={`space-y-4 rounded-xl p-4 ${cardStyle}`}>
+
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span className={mainText}>Subtotal</span>
-          <span className={`font-semibold ${valueText}`}>
+          <span className={mutedText}>Subtotal</span>
+
+          <span className={`font-semibold ${mainText}`}>
             {formatPrice(subtotal)}
           </span>
         </div>
 
-        {discount > 0 && (
-          <div className="flex items-center justify-between gap-3 text-sm">
-            <span className="text-green-500">Discount</span>
-            <span className="font-semibold text-green-500">
-              -{formatPrice(discount)}
-            </span>
-          </div>
-        )}
-
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span className={mainText}>Delivery Fee</span>
-          <span className={`font-semibold ${valueText}`}>
-            {deliveryFee === 0 ? "Free" : formatPrice(deliveryFee)}
+          <span className={mutedText}>Discount</span>
+
+          <span className="font-semibold text-[#176B45]">
+            {discount > 0
+              ? `-${formatPrice(discount)}`
+              : formatPrice(0)}
           </span>
         </div>
 
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <span className={mutedText}>Delivery Fee</span>
+
+          <span className={`font-semibold ${mainText}`}>
+            {deliveryFee === 0
+              ? "Free"
+              : formatPrice(deliveryFee)}
+          </span>
+        </div>
+
+        {deliveryFee > 0 && (
+          <p className={`text-xs leading-5 ${mutedText}`}>
+            Free delivery on orders of 65,000 RWF or more.
+          </p>
+        )}
+
         <div
-          className={`border-t border-dashed pt-3 ${
+          className={`border-t border-dashed pt-4 ${
             isDark ? "border-[#53675B]" : "border-[#D6B98C]"
           }`}
         >
           <div className="flex items-center justify-between gap-3">
-            <span className={`font-bold ${valueText}`}>
+            <span className={`font-extrabold ${valueText}`}>
               Total
             </span>
 
-            <span className="text-xl font-extrabold text-[#D6B98C]">
+            <span className="text-xl font-extrabold text-[#064E3B] dark:text-[#D6B98C]">
               {formatPrice(total)}
             </span>
           </div>
         </div>
       </div>
 
-      <p className={`text-center text-xs ${mutedText}`}>
-        You can continue shopping and update your cart anytime.
-        No payment is required to add products.
-      </p>
+      {/* Information */}
+      <div
+        className={`rounded-xl p-3 text-center ${
+          isDark ? "bg-[#1D2D24]" : "bg-[#F0E9DC]"
+        }`}
+      >
+        <p className={`text-xs leading-5 ${mutedText}`}>
+          Your cart is saved automatically. You can continue shopping
+          and update your order whenever you like.
+        </p>
+      </div>
     </div>
   );
 }
