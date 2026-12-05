@@ -7,14 +7,18 @@ import {
   faArrowLeft,
   faTruckFast,
   faXmark,
+  faInfoCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useDispatch, useSelector } from "react-redux";
 import {
   selectCartItems,
   selectCartCount,
+  selectCartMessage,
+  cartMessageCleared,
   cartCleared,
 } from "./cartSlice";
+
 import { cartClosed } from "../ui/uiSlice";
 import CartItem from "./CartItem";
 import CartSummary from "./CartSummary";
@@ -28,6 +32,7 @@ function CartDrawer() {
 
   const cartItems = useSelector(selectCartItems);
   const cartCount = useSelector(selectCartCount);
+  const cartMessage = useSelector(selectCartMessage);
 
   const panelRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -67,7 +72,8 @@ function CartDrawer() {
         );
 
         const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+        const lastElement =
+          focusableElements[focusableElements.length - 1];
 
         if (!firstElement || !lastElement) {
           event.preventDefault();
@@ -123,7 +129,7 @@ function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-[100]">
-      {/* Background overlay */}
+      {/* Background Overlay */}
       <button
         type="button"
         aria-label="Close shopping cart"
@@ -132,7 +138,7 @@ function CartDrawer() {
         className="absolute inset-0 h-full w-full cursor-default bg-black/50 backdrop-blur-[2px]"
       />
 
-      {/* Slide-over panel */}
+      {/* Slide-over Panel */}
       <aside
         ref={panelRef}
         role="dialog"
@@ -175,6 +181,38 @@ function CartDrawer() {
 
         {/* Drawer Content */}
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+
+          {/* Redux Feedback Message */}
+          {cartMessage && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`mb-4 flex items-start gap-3 rounded-xl border p-3 ${
+                isDark
+                  ? "border-[#53675B] bg-[#1D2D24] text-[#D6B98C]"
+                  : "border-[#D6B98C] bg-[#F2EBDD] text-[#064E3B]"
+              }`}
+            >
+              <FontAwesomeIcon
+                icon={faInfoCircle}
+                className="mt-0.5 shrink-0"
+              />
+
+              <p className="min-w-0 flex-1 text-xs font-medium leading-5">
+                {cartMessage}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => dispatch(cartMessageCleared())}
+                aria-label="Dismiss cart message"
+                className="shrink-0 rounded-lg p-1 transition hover:bg-black/10"
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </div>
+          )}
+
           {cartItems.length === 0 ? (
             /* Empty Cart */
             <div
